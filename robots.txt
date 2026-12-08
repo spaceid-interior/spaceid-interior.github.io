@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pbc0052-dot.github.io/sitemap.xml
+Sitemap: https://spaceid-interior.github.io/sitemap.xml
