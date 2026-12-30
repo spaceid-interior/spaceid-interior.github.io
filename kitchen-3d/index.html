@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>주방 3D 모델링 뷰어 (4030 × 2530 mm) | 공간ID인테리어</title>
+  <meta name="description" content="주방 3D 모델링 뷰어 (4030 × 2530 mm) — ㄱ자 주방 도면을 손가락으로 돌려 보고 확대·축소, 컬러·문짝·치수선·스케치업 모드까지. 공간ID인테리어 무료 3D 뷰어." />
+  <meta name="theme-color" content="#e9ecef" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="공간ID인테리어" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://spaceid-interior.github.io/kitchen-3d/" />
+  <meta property="og:title" content="주방 3D 모델링 뷰어 (4030 × 2530 mm) | 공간ID인테리어" />
+  <meta property="og:description" content="주방 3D 모델링 뷰어 (4030 × 2530 mm) — ㄱ자 주방 도면을 손가락으로 돌려 보고 확대·축소, 컬러·문짝·치수선·스케치업 모드까지. 공간ID인테리어 무료 3D 뷰어." />
+  <meta property="og:image" content="https://spaceid-interior.github.io/kitchen-3d/og-kitchen-3d.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="주방 3D 모델링 뷰어 (4030 × 2530 mm) | 공간ID인테리어" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="주방 3D 모델링 뷰어 (4030 × 2530 mm) | 공간ID인테리어" />
+  <meta name="twitter:description" content="ㄱ자 주방 4030 × 2530 × H 2290 mm 3D 모델링 — 회전·확대, 컬러·문짝·치수선·스케치업 모드" />
+  <meta name="twitter:image" content="https://spaceid-interior.github.io/kitchen-3d/og-kitchen-3d.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e9ecef;
+      color: #1e293b;
+      user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+    }
+    #dim-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .dim-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(4px);
+    }
+    .dim-tag.major {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.18);
+      font-size: 11.5px;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+    }
+    .ctrl-btn {
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      background: rgba(15, 23, 42, 0.07);
+    }
+    .ctrl-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .ctrl-btn.active:hover {
+      background: #1e293b;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ---- 모바일·카톡 인앱 브라우저 최소 보정 (3D 장면·카메라 로직은 그대로) ---- */
+    html, body { overscroll-behavior: none; }
+    #canvas-container canvas { display: block; touch-action: none; }
+    .glass-panel { -webkit-backdrop-filter: blur(12px); }
+    #spec-panel { -webkit-overflow-scrolling: touch; }
+    #palette-bar, footer .ctrl-bar { -webkit-overflow-scrolling: touch; }
+    header {
+      top: calc(0.75rem + env(safe-area-inset-top, 0px)) !important;
+      left: calc(0.75rem + env(safe-area-inset-left, 0px)) !important;
+      right: calc(0.75rem + env(safe-area-inset-right, 0px)) !important;
+    }
+    footer {
+      bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+      left: calc(0.75rem + env(safe-area-inset-left, 0px)) !important;
+      right: calc(0.75rem + env(safe-area-inset-right, 0px)) !important;
+    }
+    .hint-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      .hint-desktop { display: none; }
+      .hint-touch { display: inline; }
+    }
+    @media (max-width: 480px) {
+      header {
+        top: calc(0.5rem + env(safe-area-inset-top, 0px)) !important;
+        left: calc(0.5rem + env(safe-area-inset-left, 0px)) !important;
+        right: calc(0.5rem + env(safe-area-inset-right, 0px)) !important;
+        gap: 0.375rem !important;
+      }
+      header .glass-panel { padding: 0.4rem 0.6rem !important; gap: 0.5rem !important; }
+      header .glass-panel > div:first-child { width: 1.625rem !important; height: 1.625rem !important; }
+      header .glass-panel h1 { font-size: 0.78rem !important; white-space: nowrap; }
+      header .glass-panel p { font-size: 0.6rem !important; white-space: nowrap; }
+      header button { padding: 0.4rem 0.55rem !important; font-size: 0.68rem !important; }
+      #spec-panel { top: calc(3.5rem + env(safe-area-inset-top, 0px)) !important; }
+      footer {
+        bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+        left: calc(0.5rem + env(safe-area-inset-left, 0px)) !important;
+        right: calc(0.5rem + env(safe-area-inset-right, 0px)) !important;
+        gap: 0.3rem !important;
+      }
+      footer .hint-line { font-size: 0.62rem !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="dim-overlay"></div>
+
+  <!-- Top Header -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex items-start justify-between pointer-events-none gap-2">
+    <div class="glass-panel pointer-events-auto rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xs font-bold shrink-0">3D</div>
+      <div class="leading-tight">
+        <h1 class="text-sm font-bold text-slate-900">ㄱ자 주방 3D 도면</h1>
+        <p class="text-[11px] text-slate-500">4030 × 2530 × H 2290 mm</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 pointer-events-auto">
+      <button id="btn-toggle-spec" class="glass-panel ctrl-btn rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <span>치수표</span>
+      </button>
+      <button id="btn-reset" class="glass-panel ctrl-btn rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
+        초기화
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible Dimension Table -->
+  <aside id="spec-panel" class="hidden fixed top-16 right-3 z-20 glass-panel rounded-2xl p-3.5 w-64 max-w-[calc(100vw-24px)] max-h-[60vh] overflow-y-auto text-xs">
+    <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-200/80">
+      <span class="font-bold text-slate-900">도면 치수 요약 (mm)</span>
+      <button id="btn-close-spec" class="text-slate-400 hover:text-slate-700 text-sm px-1">✕</button>
+    </div>
+    <div class="space-y-2.5 text-[11.5px]">
+      <div>
+        <div class="font-semibold text-slate-800 mb-1">전체 규격</div>
+        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-slate-600">
+          <span>뒷벽 총 길이</span><span class="text-right font-medium text-slate-900">4030</span>
+          <span>냉장고장 총 높이</span><span class="text-right font-medium text-slate-900">2290</span>
+          <span>냉장고장 깊이</span><span class="text-right font-medium text-slate-900">820</span>
+          <span>우측 날개 길이</span><span class="text-right font-medium text-slate-900">2530</span>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-800 mb-1">좌측 키큰장/냉장고 구역</div>
+        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-slate-600">
+          <span>좌측 베이</span><span class="text-right font-medium text-slate-900">1060</span>
+          <span>우측 베이</span><span class="text-right font-medium text-slate-900">950</span>
+          <span>상부 브리지 높이</span><span class="text-right font-medium text-slate-900">420</span>
+          <span>상부 단차/깊이</span><span class="text-right font-medium text-slate-900">400 + 420</span>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-800 mb-1">중앙 조리대(쿡탑) 벽</div>
+        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-slate-600">
+          <span>상부 필러</span><span class="text-right font-medium text-slate-900">200</span>
+          <span>후드 폭</span><span class="text-right font-medium text-slate-900">600</span>
+          <span>우측 상부장</span><span class="text-right font-medium text-slate-900">840</span>
+          <span>하부 필러/서랍/문</span><span class="text-right font-medium text-slate-900">200 / 600 / 530</span>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-800 mb-1">우측 싱크대 벽</div>
+        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-slate-600">
+          <span>상부장 깊이</span><span class="text-right font-medium text-slate-900">365</span>
+          <span>상부장 분할</span><span class="text-right font-medium text-slate-900">365/365/730/730</span>
+          <span>하부장 분할</span><span class="text-right font-medium text-slate-900">400 / 950 / 560</span>
+        </div>
+      </div>
+    </div>
+    <p class="mt-2.5 pt-2 border-t border-slate-200/80 text-[10.5px] text-slate-500 leading-relaxed">
+      ※ 하부장 높이(850mm), 상부장 높이(800mm) 등 도면에 미표기된 치수는 표준 주방 규격으로 보정했습니다.
+    </p>
+  </aside>
+
+  <!-- Bottom Control Bar -->
+  <footer class="fixed bottom-3 left-3 right-3 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+    <!-- Color Palette Selector -->
+    <div id="palette-bar" class="glass-panel pointer-events-auto rounded-2xl px-2.5 py-1.5 flex items-center gap-2 overflow-x-auto max-w-full no-scrollbar">
+      <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">컬러</span>
+      <button class="palette-btn active flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-900 bg-slate-900 text-white whitespace-nowrap" data-palette="sage">
+        <span class="w-3 h-3 rounded-full border border-white/60 shrink-0" style="background:linear-gradient(135deg,#7a9483 50%,#f3efe6 50%)"></span>세이지 그린
+      </button>
+      <button class="palette-btn flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-300/70 bg-white/70 text-slate-700 hover:bg-slate-100 whitespace-nowrap" data-palette="oak">
+        <span class="w-3 h-3 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,#b5895a 50%,#faf6ef 50%)"></span>웜 오크
+      </button>
+      <button class="palette-btn flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-300/70 bg-white/70 text-slate-700 hover:bg-slate-100 whitespace-nowrap" data-palette="navy">
+        <span class="w-3 h-3 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,#2b4162 50%,#f5f1e8 50%)"></span>딥 네이비
+      </button>
+      <button class="palette-btn flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-300/70 bg-white/70 text-slate-700 hover:bg-slate-100 whitespace-nowrap" data-palette="terracotta">
+        <span class="w-3 h-3 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,#c27862 50%,#efe8dd 50%)"></span>테라코타
+      </button>
+      <button class="palette-btn flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-300/70 bg-white/70 text-slate-700 hover:bg-slate-100 whitespace-nowrap" data-palette="mono">
+        <span class="w-3 h-3 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,#9ca3af 50%,#f7f7f5 50%)"></span>화이트/그레이
+      </button>
+      <div class="w-px h-4 bg-slate-300/80 shrink-0"></div>
+      <button id="btn-white-doors" class="ctrl-btn active px-2 py-1 rounded-xl text-[11px] font-semibold border border-slate-900 whitespace-nowrap">문짝 화이트</button>
+    </div>
+    <div class="ctrl-bar glass-panel pointer-events-auto rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar">
+      <!-- Camera Presets -->
+      <button class="ctrl-btn active px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap" data-view="iso">도면 뷰</button>
+      <button class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap" data-view="front">정면</button>
+      <button class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap" data-view="top">평면</button>
+      <button class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap" data-view="sink">싱크/코너</button>
+      <button class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap" data-view="fridge">냉장고장</button>
+
+      <div class="w-px h-5 bg-slate-300/80 mx-1 shrink-0"></div>
+
+      <!-- Feature Toggles -->
+      <button id="btn-dims" class="ctrl-btn active px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap">치수선</button>
+      <button id="btn-doors" class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap">문 열기</button>
+      <button id="btn-style" class="ctrl-btn px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap">스케치업 모드</button>
+      <button id="btn-props" class="ctrl-btn active px-2.5 py-1.5 rounded-xl text-[11.5px] font-medium whitespace-nowrap">가전/수전</button>
+    </div>
+    <p class="hint-line text-[10.5px] text-slate-600/90 bg-white/60 backdrop-blur px-2.5 py-0.5 rounded-full">
+      <span class="hint-desktop">드래그: 회전 · 휠/핀치: 확대·축소 · 우클릭 드래그: 이동</span>
+      <span class="hint-touch">한 손가락 드래그: 회전 · 두 손가락 핀치: 확대·축소</span>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const container = document.getElementById('canvas-container');
+      const dimOverlay = document.getElementById('dim-overlay');
+
+      // Scene setup
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xe9e4dc);
+
+      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 80);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      container.appendChild(renderer.domElement);
+
+      // Lights
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.78);
+      hemiLight.position.set(0, 8, 0);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfffaf2, 0.85);
+      dirLight.position.set(-2.5, 6.5, 5.2);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(2048, 2048);
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 18;
+      dirLight.shadow.camera.left = -4.5;
+      dirLight.shadow.camera.right = 4.5;
+      dirLight.shadow.camera.top = 4.5;
+      dirLight.shadow.camera.bottom = -4.5;
+      dirLight.shadow.bias = -0.0005;
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.35);
+      fillLight.position.set(5, 3, 2);
+      scene.add(fillLight);
+
+      // Procedural Textures
+      function createTileTexture(baseColor, lineColor, cols, rows, size = 512) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = baseColor;
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle stone grain
+        for (let i = 0; i < 4500; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const v = Math.random() > 0.5 ? 255 : 100;
+          ctx.fillStyle = `rgba(${v},${v},${v},0.03)`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+
+        // Grout lines
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2;
+        for (let i = 0; i <= cols; i++) {
+          const x = (i / cols) * size;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size); ctx.stroke();
+        }
+        for (let j = 0; j <= rows; j++) {
+          const y = (j / rows) * size;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createInductionTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 420;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(0, 0, 512, 420);
+        // Subtle glossy sheen
+        const g = ctx.createLinearGradient(0, 0, 512, 420);
+        g.addColorStop(0, 'rgba(255,255,255,0.08)');
+        g.addColorStop(0.5, 'rgba(255,255,255,0.01)');
+        g.addColorStop(1, 'rgba(255,255,255,0.05)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 420);
+
+        // Zones
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+        ctx.lineWidth = 3;
+        const zones = [
+          [140, 130, 68],
+          [140, 290, 56],
+          [365, 200, 82]
+        ];
+        zones.forEach(([x, y, r]) => {
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(x, y, r * 0.62, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+          ctx.lineWidth = 3;
+          // Plus crosshair
+          ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.stroke();
+        });
+
+        // Touch controls bar
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.arc(195 + i * 24, 385, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createWoodFloorTexture(baseHex, plankHex, grainHex) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, 512, 512);
+        const rows = 8;
+        const rowH = 512 / rows;
+        for (let r = 0; r < rows; r++) {
+          const y = r * rowH;
+          ctx.fillStyle = r % 2 === 0 ? baseHex : plankHex;
+          ctx.fillRect(0, y, 512, rowH);
+          // Subtle wood streaks
+          ctx.strokeStyle = grainHex;
+          ctx.lineWidth = 1;
+          for (let g = 0; g < 18; g++) {
+            const gy = y + Math.random() * rowH;
+            ctx.beginPath();
+            ctx.moveTo(0, gy);
+            ctx.bezierCurveTo(170, gy + (Math.random() - 0.5) * 4, 340, gy + (Math.random() - 0.5) * 4, 512, gy);
+            ctx.stroke();
+          }
+          // Plank seams
+          ctx.strokeStyle = 'rgba(70, 50, 30, 0.14)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+          const jointX = ((r * 197) % 512);
+          ctx.beginPath(); ctx.moveTo(jointX, y); ctx.lineTo(jointX, y + rowH); ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(8, 8);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const concreteTileTex = createTileTexture('#dfd6c8', '#c6b9a6', 2, 3);
+      const backsplashTex = createTileTexture('#ece5d8', '#d4c9b8', 3, 2);
+      const upperTileTex = createTileTexture('#eee8dc', '#d5cbb9', 2, 1);
+      const woodFloorTex = createWoodFloorTexture('#d7c2a3', '#ceb696', 'rgba(130, 95, 60, 0.12)');
+      const inductionTex = createInductionTexture();
+
+      const colorPalettes = {
+        sage: {
+          whiteCab: 0xf4efe6,
+          doorLight: 0xe8e2d5,
+          doorGrey: 0x7b9584,
+          counterTop: 0xfaf7f2,
+          tileTint: 0xebe3d5,
+          backTint: 0xf3ede2,
+          hood: 0x8fa396,
+          plinth: 0x45544a,
+          fridgeBody: 0xe4dfd3,
+          floorColor: 0xffffff,
+          floorMap: woodFloorTex,
+          bg: 0xe9e4dc
+        },
+        oak: {
+          whiteCab: 0xfaf6ef,
+          doorLight: 0xf0e7d8,
+          doorGrey: 0xb98d5e,
+          counterTop: 0xfcfaf6,
+          tileTint: 0xe8dfd1,
+          backTint: 0xf5f0e6,
+          hood: 0xc2b8ab,
+          plinth: 0x6b4e32,
+          fridgeBody: 0xded9d0,
+          floorColor: 0xffffff,
+          floorMap: woodFloorTex,
+          bg: 0xebe6de
+        },
+        navy: {
+          whiteCab: 0xf4f1eb,
+          doorLight: 0xdbe2ea,
+          doorGrey: 0x2e4566,
+          counterTop: 0xfaf9f7,
+          tileTint: 0xe4e2dd,
+          backTint: 0xeeece7,
+          hood: 0x475569,
+          plinth: 0x1e2c42,
+          fridgeBody: 0xd5dce4,
+          floorColor: 0xf5efe6,
+          floorMap: woodFloorTex,
+          bg: 0xe2e6ec
+        },
+        terracotta: {
+          whiteCab: 0xf3ece2,
+          doorLight: 0xeadfd2,
+          doorGrey: 0xc17963,
+          counterTop: 0xfbf8f3,
+          tileTint: 0xe8ddd0,
+          backTint: 0xf3eae0,
+          hood: 0xb39589,
+          plinth: 0x734538,
+          fridgeBody: 0xe6ddd3,
+          floorColor: 0xffffff,
+          floorMap: woodFloorTex,
+          bg: 0xede6df
+        },
+        mono: {
+          whiteCab: 0xf7f7f5,
+          doorLight: 0xefefef,
+          doorGrey: 0x9ca3af,
+          counterTop: 0xfbfbfa,
+          tileTint: 0xd4d4d4,
+          backTint: 0xdedede,
+          hood: 0xa7abb0,
+          plinth: 0x4b5563,
+          fridgeBody: 0xd9dde2,
+          floorColor: 0xd8dfe8,
+          floorMap: null,
+          bg: 0xe4e9ef
+        }
+      };
+
+      // Materials (Realistic & SketchUp modes)
+      const mats = {
+        whiteCab: new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.42, metalness: 0.02 }),
+        doorLight: new THREE.MeshStandardMaterial({ color: 0xefefef, roughness: 0.36, metalness: 0.03 }),
+        doorGrey: new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.45, metalness: 0.05 }),
+        counterTop: new THREE.MeshStandardMaterial({ color: 0xfbfbfa, roughness: 0.22, metalness: 0.04 }),
+        tileGrey: new THREE.MeshStandardMaterial({ map: concreteTileTex, roughness: 0.72, metalness: 0.02 }),
+        backsplash: new THREE.MeshStandardMaterial({ map: backsplashTex, roughness: 0.6, metalness: 0.02 }),
+        upperTopTile: new THREE.MeshStandardMaterial({ map: upperTileTex, roughness: 0.65, metalness: 0.02 }),
+        hood: new THREE.MeshStandardMaterial({ color: 0xa7abb0, roughness: 0.35, metalness: 0.35 }),
+        sinkSteel: new THREE.MeshStandardMaterial({ color: 0xcbd2d9, roughness: 0.24, metalness: 0.8 }),
+        sinkInner: new THREE.MeshStandardMaterial({ color: 0x9aa4ae, roughness: 0.32, metalness: 0.72 }),
+        plinth: new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.75, metalness: 0.1 }),
+        carcassInside: new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.8, metalness: 0.0 }),
+        induction: new THREE.MeshStandardMaterial({ map: inductionTex, roughness: 0.12, metalness: 0.2 }),
+        fridgeBody: new THREE.MeshStandardMaterial({ color: 0xd9dde2, roughness: 0.28, metalness: 0.35 }),
+        fridgeTrim: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4, metalness: 0.5 }),
+        edgeLine: new THREE.LineBasicMaterial({ color: 0x262626, transparent: true, opacity: 0.16 })
+      };
+
+      const sketchMats = {
+        whiteCab: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.0 }),
+        doorLight: new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.9, metalness: 0.0 }),
+        doorGrey: new THREE.MeshStandardMaterial({ color: 0xa8a8a8, roughness: 0.9, metalness: 0.0 }),
+        counterTop: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0.0 }),
+        tileGrey: new THREE.MeshStandardMaterial({ map: concreteTileTex, color: 0xe0e0e0, roughness: 0.95, metalness: 0.0 }),
+        backsplash: new THREE.MeshStandardMaterial({ color: 0xc0c0c0, roughness: 0.95, metalness: 0.0 }),
+        upperTopTile: new THREE.MeshStandardMaterial({ map: upperTileTex, roughness: 0.95, metalness: 0.0 }),
+        hood: new THREE.MeshStandardMaterial({ color: 0x999999, roughness: 0.9, metalness: 0.0 }),
+        sinkSteel: new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: 0.9, metalness: 0.0 }),
+        sinkInner: new THREE.MeshStandardMaterial({ color: 0xb5b5b5, roughness: 0.9, metalness: 0.0 }),
+        plinth: new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.9, metalness: 0.0 }),
+        carcassInside: new THREE.MeshStandardMaterial({ color: 0xf0f0f0, roughness: 0.9, metalness: 0.0 }),
+        induction: new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85, metalness: 0.0 }),
+        fridgeBody: new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.9, metalness: 0.0 }),
+        fridgeTrim: new THREE.MeshStandardMaterial({ color: 0x52525b, roughness: 0.9, metalness: 0.0 })
+      };
+
+      const managedMeshes = [];
+      const edgeLines = [];
+      const animatedDoors = [];
+      const animatedDrawers = [];
+      const propsGroup = new THREE.Group();
+
+      function registerMesh(mesh, matKey) {
+        mesh.userData.matKey = matKey;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        managedMeshes.push(mesh);
+        return mesh;
+      }
+
+      function addEdge(mesh, threshold = 18) {
+        const edges = new THREE.EdgesGeometry(mesh.geometry, threshold);
+        const line = new THREE.LineSegments(edges, mats.edgeLine);
+        mesh.add(line);
+        edgeLines.push(line);
+        return line;
+      }
+
+      function makeBox(w, h, d, matKey, x, y, z, parent, withEdge = true) {
+        const geom = new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geom, mats[matKey]);
+        mesh.position.set(x, y, z);
+        registerMesh(mesh, matKey);
+        if (withEdge) addEdge(mesh);
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // Root kitchen group centered around origin
+      // Total X: 0 -> 4.03m, Total Z: 0 -> 2.53m
+      const kitchenRoot = new THREE.Group();
+      kitchenRoot.position.set(-2.015, 0, -1.15);
+      scene.add(kitchenRoot);
+      kitchenRoot.add(propsGroup);
+
+      // Floor plane + SketchUp subtle reference axes
+      const floorGeo = new THREE.PlaneGeometry(24, 24);
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: woodFloorTex, roughness: 0.78, metalness: 0.0 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.002;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const gridHelper = new THREE.GridHelper(12, 24, 0xcbd5e1, 0xd8dee6);
+      gridHelper.position.y = 0.001;
+      gridHelper.visible = false;
+      scene.add(gridHelper);
+
+      // --- Exact Dimensions (in meters) ---
+      const TOTAL_W = 4.03;       // 4030 mm
+      const LEFT_BAY1 = 1.06;     // 1060 mm
+      const LEFT_BAY2 = 0.95;     // 950 mm
+      const LEFT_TOTAL = LEFT_BAY1 + LEFT_BAY2; // 2.01 m
+      const TALL_H = 2.29;        // 2290 mm
+      const TALL_D = 0.82;        // 820 mm
+      const BRIDGE_H = 0.42;      // 420 mm
+      const BRIDGE_BACK_D = 0.42; // 420 mm
+      const BRIDGE_FRONT_D = 0.40;// 400 mm
+
+      const BASE_H = 0.85;        // Countertop top height
+      const COUNTER_T = 0.035;    // Countertop slab thickness
+      const PLINTH_H = 0.10;      // Kickplate height
+      const CAB_BODY_H = BASE_H - COUNTER_T - PLINTH_H; // 0.715m
+      const BASE_D_BACK = 0.62;   // Cooktop counter depth
+      const BASE_D_RIGHT = 0.65;  // Sink wing counter depth
+
+      const UPPER_BOTTOM = 1.49;  // Bottom of upper wall cabinets
+      const UPPER_H = TALL_H - UPPER_BOTTOM; // 0.80 m
+      const UPPER_D = 0.365;      // 365 mm
+
+      const RIGHT_LEN = BASE_D_BACK + 0.40 + 0.95 + 0.56; // 2.53 m
+      const PANEL_T = 0.025;
+
+      // ============================================================
+      // 1. LEFT TALL / FRIDGE & PANTRY SECTION (X: 0 .. 2.01)
+      // ============================================================
+      const leftGroup = new THREE.Group();
+      kitchenRoot.add(leftGroup);
+
+      // Leftmost solid side/front block (1060 mm wide grey tiled column/alcove frame)
+      // Back wall of bay 1 & 2
+      makeBox(LEFT_BAY1, TALL_H - BRIDGE_H, 0.04, 'tileGrey', LEFT_BAY1 / 2, (TALL_H - BRIDGE_H) / 2, 0.02, leftGroup);
+      // Left outer side panel for 1060mm bay (full depth)
+      makeBox(0.035, TALL_H - BRIDGE_H, TALL_D, 'tileGrey', 0.0175, (TALL_H - BRIDGE_H) / 2, TALL_D / 2, leftGroup);
+      // Front grey concrete tiled wall/door panel covering the 1060mm bay as drawn in SketchUp
+      makeBox(LEFT_BAY1, TALL_H - BRIDGE_H, 0.04, 'tileGrey', LEFT_BAY1 / 2, (TALL_H - BRIDGE_H) / 2, TALL_D - 0.02, leftGroup);
+
+      // Center divider behind the 1060/950 seam (recessed panel edge)
+      makeBox(0.035, TALL_H - BRIDGE_H, 0.60, 'tileGrey', LEFT_BAY1, (TALL_H - BRIDGE_H) / 2, 0.30, leftGroup);
+
+      // Right tall partition panel separating fridge/pantry from cooktop (X = 2.01)
+      makeBox(0.035, TALL_H, TALL_D, 'doorGrey', LEFT_TOTAL - 0.0175, TALL_H / 2, TALL_D / 2, leftGroup);
+
+      // Back tiled wall of 950mm bay
+      makeBox(LEFT_BAY2, TALL_H - BRIDGE_H, 0.04, 'tileGrey', LEFT_BAY1 + LEFT_BAY2 / 2, (TALL_H - BRIDGE_H) / 2, 0.02, leftGroup);
+
+      // Upper Bridge Cabinet across full 2010mm (H: 420mm, D: 820mm)
+      // Rear 420mm top band (shows light tile surface in the drawing over 1060mm bay)
+      makeBox(LEFT_BAY1, BRIDGE_H, BRIDGE_BACK_D, 'upperTopTile', LEFT_BAY1 / 2, TALL_H - BRIDGE_H / 2, BRIDGE_BACK_D / 2, leftGroup);
+      makeBox(LEFT_BAY2, BRIDGE_H, BRIDGE_BACK_D, 'whiteCab', LEFT_BAY1 + LEFT_BAY2 / 2, TALL_H - BRIDGE_H / 2, BRIDGE_BACK_D / 2, leftGroup);
+      // Front 400mm overhang fascia/cabinets
+      makeBox(LEFT_TOTAL, BRIDGE_H, BRIDGE_FRONT_D, 'whiteCab', LEFT_TOTAL / 2, TALL_H - BRIDGE_H / 2, BRIDGE_BACK_D + BRIDGE_FRONT_D / 2, leftGroup);
+
+      // Subtle door seam for upper bridge front
+      const bSeamMat = new THREE.MeshBasicMaterial({ color: 0x64748b });
+      const bSeam = new THREE.Mesh(new THREE.BoxGeometry(0.004, BRIDGE_H - 0.02, 0.005), bSeamMat);
+      bSeam.position.set(LEFT_BAY1, TALL_H - BRIDGE_H / 2, TALL_D + 0.003);
+      leftGroup.add(bSeam);
+
+      // Optional Fridge silhouette inside the 950mm alcove
+      const fridgeBody = makeBox(0.89, 1.80, 0.68, 'fridgeBody', LEFT_BAY1 + LEFT_BAY2 / 2, 0.90, 0.40, propsGroup, true);
+      const fridgeGapH = new THREE.Mesh(new THREE.BoxGeometry(0.89, 0.006, 0.006), mats.fridgeTrim);
+      fridgeGapH.position.set(LEFT_BAY1 + LEFT_BAY2 / 2, 0.78, 0.742);
+      propsGroup.add(fridgeGapH);
+      const fridgeGapV = new THREE.Mesh(new THREE.BoxGeometry(0.006, 1.80, 0.006), mats.fridgeTrim);
+      fridgeGapV.position.set(LEFT_BAY1 + LEFT_BAY2 / 2, 0.90, 0.742);
+      propsGroup.add(fridgeGapV);
+
+      // ============================================================
+      // 2. COOKTOP WALL (X: 2.01 .. 4.03)
+      // ============================================================
+      const backGroup = new THREE.Group();
+      kitchenRoot.add(backGroup);
+
+      // Backsplash wall (cooktop side)
+      const backWallLen = TOTAL_W - LEFT_TOTAL; // 2.02
+      makeBox(backWallLen, TALL_H, 0.03, 'backsplash', LEFT_TOTAL + backWallLen / 2, TALL_H / 2, 0.015, backGroup);
+
+      // Lower kickplate / plinth
+      const baseBackInnerLen = TOTAL_W - LEFT_TOTAL - BASE_D_RIGHT; // 1.37
+      makeBox(baseBackInnerLen, PLINTH_H, BASE_D_BACK - 0.06, 'plinth', LEFT_TOTAL + baseBackInnerLen / 2, PLINTH_H / 2, (BASE_D_BACK - 0.06) / 2, backGroup);
+
+      // Lower cabinet carcass (interior box visible when drawers open)
+      makeBox(baseBackInnerLen, CAB_BODY_H, BASE_D_BACK - 0.04, 'carcassInside', LEFT_TOTAL + baseBackInnerLen / 2, PLINTH_H + CAB_BODY_H / 2, (BASE_D_BACK - 0.04) / 2, backGroup);
+
+      // Lower front segments: 200mm filler | 600mm cooktop drawers | 530mm cabinet
+      // 200mm narrow filler/pullout
+      makeBox(0.20, CAB_BODY_H, 0.022, 'doorGrey', LEFT_TOTAL + 0.10, PLINTH_H + CAB_BODY_H / 2, BASE_D_BACK - 0.011, backGroup);
+
+      // 600mm cooktop unit (3 stacked drawers that animate open!)
+      const cooktopX = LEFT_TOTAL + 0.20;
+      const drawerHeights = [0.16, 0.26, 0.28];
+      let dY = PLINTH_H + CAB_BODY_H;
+      drawerHeights.forEach((dh, idx) => {
+        const dGroup = new THREE.Group();
+        dGroup.position.set(cooktopX + 0.30, dY - dh / 2, BASE_D_BACK - 0.011);
+        const front = makeBox(0.592, dh - 0.008, 0.022, idx === 0 ? 'doorLight' : 'doorGrey', 0, 0, 0, dGroup);
+        // Drawer tray inside
+        makeBox(0.56, dh * 0.6, 0.42, 'carcassInside', 0, -dh * 0.12, -0.22, dGroup, false);
+        backGroup.add(dGroup);
+        animatedDrawers.push({ group: dGroup, baseZ: BASE_D_BACK - 0.011, maxPull: 0.26 + idx * 0.04 });
+        dY -= dh;
+      });
+
+      // 530mm cabinet door to the right of cooktop
+      const cab530X = cooktopX + 0.60;
+      const door530Pivot = new THREE.Group();
+      door530Pivot.position.set(cab530X + 0.565, PLINTH_H + CAB_BODY_H / 2, BASE_D_BACK - 0.011);
+      makeBox(0.562, CAB_BODY_H - 0.008, 0.022, 'doorGrey', -0.281, 0, 0, door530Pivot);
+      backGroup.add(door530Pivot);
+      animatedDoors.push({ pivot: door530Pivot, axis: 'y', angle: 1.15 });
+
+      // Countertop slab (cooktop wall, overlaps cleanly with right wing)
+      makeBox(TOTAL_W - LEFT_TOTAL, COUNTER_T, BASE_D_BACK, 'counterTop', LEFT_TOTAL + (TOTAL_W - LEFT_TOTAL) / 2, BASE_H - COUNTER_T / 2, BASE_D_BACK / 2, backGroup);
+
+      // Induction Cooktop (600mm bay)
+      const induction = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.01, 0.49), mats.induction);
+      induction.position.set(cooktopX + 0.30, BASE_H + 0.005, 0.33);
+      registerMesh(induction, 'induction');
+      addEdge(induction);
+      backGroup.add(induction);
+
+      // Upper cabinets along Cooktop Wall
+      // 200mm filler gap | 600mm angled hood | 840mm double door | 365mm corner return
+      // Left 200mm back panel trim
+      makeBox(0.20, UPPER_H, 0.04, 'doorGrey', LEFT_TOTAL + 0.10, UPPER_BOTTOM + UPPER_H / 2, 0.02, backGroup);
+
+      // 600mm Sloped/Angled Range Hood (matching the tilted panel in SketchUp!)
+      const hoodPivot = new THREE.Group();
+      hoodPivot.position.set(LEFT_TOTAL + 0.20 + 0.30, UPPER_BOTTOM + 0.38, 0.22);
+      const hoodBox = makeBox(0.59, 0.72, 0.12, 'hood', 0, 0, 0, hoodPivot);
+      hoodBox.rotation.x = -0.18;
+      backGroup.add(hoodPivot);
+      // Small duct box behind hood top
+      makeBox(0.26, 0.32, 0.22, 'hood', LEFT_TOTAL + 0.50, TALL_H - 0.16, 0.11, backGroup);
+
+      // 840mm double-door upper cabinet (two 420mm doors)
+      const up840X = LEFT_TOTAL + 0.20 + 0.60; // 2.81
+      makeBox(0.84, UPPER_H, UPPER_D - 0.02, 'carcassInside', up840X + 0.42, UPPER_BOTTOM + UPPER_H / 2, (UPPER_D - 0.02) / 2, backGroup);
+      // Left 420mm door
+      const uDoorL = new THREE.Group();
+      uDoorL.position.set(up840X + 0.002, UPPER_BOTTOM + UPPER_H / 2, UPPER_D - 0.01);
+      makeBox(0.416, UPPER_H - 0.008, 0.02, 'doorGrey', 0.208, 0, 0, uDoorL);
+      backGroup.add(uDoorL);
+      animatedDoors.push({ pivot: uDoorL, axis: 'y', angle: -1.15 });
+      // Right 420mm door
+      const uDoorR = new THREE.Group();
+      uDoorR.position.set(up840X + 0.838, UPPER_BOTTOM + UPPER_H / 2, UPPER_D - 0.01);
+      makeBox(0.416, UPPER_H - 0.008, 0.02, 'doorGrey', -0.208, 0, 0, uDoorR);
+      backGroup.add(uDoorR);
+      animatedDoors.push({ pivot: uDoorR, axis: 'y', angle: 1.15 });
+
+      // Upper corner cabinet box (380mm to reach TOTAL_W 4.03)
+      const upCornerW = TOTAL_W - (up840X + 0.84); // 0.38
+      makeBox(upCornerW, UPPER_H, UPPER_D, 'whiteCab', up840X + 0.84 + upCornerW / 2, UPPER_BOTTOM + UPPER_H / 2, UPPER_D / 2, backGroup);
+
+      // Top soffit/crown strip above upper cabinets
+      makeBox(TOTAL_W - LEFT_TOTAL, 0.04, UPPER_D, 'whiteCab', LEFT_TOTAL + (TOTAL_W - LEFT_TOTAL) / 2, TALL_H + 0.02, UPPER_D / 2, backGroup);
+
+      // ============================================================
+      // 3. RIGHT L-WING / SINK WALL (Z: 0 .. 2.53 m)
+      // ============================================================
+      const rightGroup = new THREE.Group();
+      kitchenRoot.add(rightGroup);
+
+      const rightX = TOTAL_W - BASE_D_RIGHT; // 3.38
+
+      // Back wall along right edge
+      makeBox(0.03, TALL_H, RIGHT_LEN, 'backsplash', TOTAL_W - 0.015, TALL_H / 2, RIGHT_LEN / 2, rightGroup);
+
+      // Lower kickplate & carcass (from Z = 0.62 to 2.53)
+      const wingRun = RIGHT_LEN - BASE_D_BACK; // 1.91 m
+      makeBox(BASE_D_RIGHT - 0.06, PLINTH_H, wingRun, 'plinth', rightX + 0.06 + (BASE_D_RIGHT - 0.06) / 2, PLINTH_H / 2, BASE_D_BACK + wingRun / 2, rightGroup);
+      makeBox(BASE_D_RIGHT - 0.04, CAB_BODY_H, wingRun, 'carcassInside', rightX + 0.04 + (BASE_D_RIGHT - 0.04) / 2, PLINTH_H + CAB_BODY_H / 2, BASE_D_BACK + wingRun / 2, rightGroup);
+
+      // Right end panel facing front (+Z)
+      makeBox(BASE_D_RIGHT, BASE_H - COUNTER_T, PANEL_T, 'whiteCab', rightX + BASE_D_RIGHT / 2, (BASE_H - COUNTER_T) / 2, RIGHT_LEN - PANEL_T / 2, rightGroup);
+
+      // Lower front doors facing inward (-X): 400mm | 950mm (sink double door) | 560mm
+      // 400mm door
+      const rDoor1 = new THREE.Group();
+      rDoor1.position.set(rightX + 0.011, PLINTH_H + CAB_BODY_H / 2, BASE_D_BACK + 0.002);
+      makeBox(0.022, CAB_BODY_H - 0.008, 0.394, 'doorGrey', 0, 0, 0.197, rDoor1);
+      rightGroup.add(rDoor1);
+      animatedDoors.push({ pivot: rDoor1, axis: 'y', angle: -1.1 });
+
+      // 950mm sink base (two 475mm doors)
+      const sinkZStart = BASE_D_BACK + 0.40; // 1.02
+      const rDoor2L = new THREE.Group();
+      rDoor2L.position.set(rightX + 0.011, PLINTH_H + CAB_BODY_H / 2, sinkZStart + 0.002);
+      makeBox(0.022, CAB_BODY_H - 0.008, 0.471, 'doorGrey', 0, 0, 0.2355, rDoor2L);
+      rightGroup.add(rDoor2L);
+      animatedDoors.push({ pivot: rDoor2L, axis: 'y', angle: -1.1 });
+
+      const rDoor2R = new THREE.Group();
+      rDoor2R.position.set(rightX + 0.011, PLINTH_H + CAB_BODY_H / 2, sinkZStart + 0.948);
+      makeBox(0.022, CAB_BODY_H - 0.008, 0.471, 'doorGrey', 0, 0, -0.2355, rDoor2R);
+      rightGroup.add(rDoor2R);
+      animatedDoors.push({ pivot: rDoor2R, axis: 'y', angle: 1.1 });
+
+      // 560mm end door
+      const rDoor3 = new THREE.Group();
+      rDoor3.position.set(rightX + 0.011, PLINTH_H + CAB_BODY_H / 2, RIGHT_LEN - 0.004);
+      makeBox(0.022, CAB_BODY_H - 0.008, 0.554, 'doorGrey', 0, 0, -0.277, rDoor3);
+      rightGroup.add(rDoor3);
+      animatedDoors.push({ pivot: rDoor3, axis: 'y', angle: 1.1 });
+
+      // Countertop around sink cutout (4 surrounding slabs so the sink is truly recessed!)
+      const sinkW_X = 0.43; // across counter depth
+      const sinkL_Z = 0.72; // along counter length
+      const sinkCenterX = rightX + BASE_D_RIGHT / 2 - 0.02;
+      const sinkCenterZ = sinkZStart + 0.95 / 2; // 1.495
+      const ctY = BASE_H - COUNTER_T / 2;
+
+      // Before sink (Z: 0.62 -> sinkCenterZ - sinkL_Z/2)
+      const zBeforeEnd = sinkCenterZ - sinkL_Z / 2;
+      makeBox(BASE_D_RIGHT, COUNTER_T, zBeforeEnd - BASE_D_BACK, 'counterTop', rightX + BASE_D_RIGHT / 2, ctY, (BASE_D_BACK + zBeforeEnd) / 2, rightGroup);
+      // After sink (Z: sinkCenterZ + sinkL_Z/2 -> RIGHT_LEN)
+      const zAfterStart = sinkCenterZ + sinkL_Z / 2;
+      makeBox(BASE_D_RIGHT, COUNTER_T, RIGHT_LEN - zAfterStart, 'counterTop', rightX + BASE_D_RIGHT / 2, ctY, (zAfterStart + RIGHT_LEN) / 2, rightGroup);
+      // Left edge of sink (towards room)
+      const xSinkMin = sinkCenterX - sinkW_X / 2;
+      makeBox(xSinkMin - rightX, COUNTER_T, sinkL_Z, 'counterTop', (rightX + xSinkMin) / 2, ctY, sinkCenterZ, rightGroup);
+      // Right edge of sink (towards wall)
+      const xSinkMax = sinkCenterX + sinkW_X / 2;
+      makeBox(TOTAL_W - xSinkMax, COUNTER_T, sinkL_Z, 'counterTop', (xSinkMax + TOTAL_W) / 2, ctY, sinkCenterZ, rightGroup);
+
+      // Stainless Undermount Sink Basin
+      const basinD = 0.21;
+      // Basin floor
+      makeBox(sinkW_X, 0.015, sinkL_Z, 'sinkInner', sinkCenterX, BASE_H - basinD, sinkCenterZ, rightGroup, false);
+      // 4 basin walls
+      makeBox(0.016, basinD, sinkL_Z, 'sinkSteel', xSinkMin + 0.008, BASE_H - basinD / 2, sinkCenterZ, rightGroup, true);
+      makeBox(0.016, basinD, sinkL_Z, 'sinkSteel', xSinkMax - 0.008, BASE_H - basinD / 2, sinkCenterZ, rightGroup, true);
+      makeBox(sinkW_X, basinD, 0.016, 'sinkSteel', sinkCenterX, BASE_H - basinD / 2, zBeforeEnd + 0.008, rightGroup, true);
+      makeBox(sinkW_X, basinD, 0.016, 'sinkSteel', sinkCenterX, BASE_H - basinD / 2, zAfterStart - 0.008, rightGroup, true);
+      // Sink rim collar
+      const rimT = 0.018;
+      makeBox(rimT, 0.008, sinkL_Z + rimT * 2, 'sinkSteel', xSinkMin - rimT / 2 + 0.01, BASE_H + 0.002, sinkCenterZ, rightGroup, true);
+      makeBox(rimT, 0.008, sinkL_Z + rimT * 2, 'sinkSteel', xSinkMax + rimT / 2 - 0.01, BASE_H + 0.002, sinkCenterZ, rightGroup, true);
+      makeBox(sinkW_X, 0.008, rimT, 'sinkSteel', sinkCenterX, BASE_H + 0.002, zBeforeEnd - rimT / 2 + 0.01, rightGroup, true);
+      makeBox(sinkW_X, 0.008, rimT, 'sinkSteel', sinkCenterX, BASE_H + 0.002, zAfterStart + rimT / 2 - 0.01, rightGroup, true);
+      // Drain strainer
+      const drain = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.005, 24), mats.fridgeTrim);
+      drain.position.set(sinkCenterX, BASE_H - basinD + 0.01, sinkCenterZ);
+      rightGroup.add(drain);
+
+      // Gooseneck Faucet (inside propsGroup)
+      const faucetGroup = new THREE.Group();
+      faucetGroup.position.set(xSinkMax + 0.065, BASE_H, sinkCenterZ);
+      const fBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.04, 16), mats.sinkSteel);
+      fBase.position.y = 0.02;
+      faucetGroup.add(fBase);
+      const fStem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 16), mats.sinkSteel);
+      fStem.position.y = 0.14;
+      faucetGroup.add(fStem);
+      const fArc = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.012, 12, 24, Math.PI), mats.sinkSteel);
+      fArc.position.set(-0.095, 0.26, 0);
+      faucetGroup.add(fArc);
+      const fTip = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.05, 16), mats.sinkSteel);
+      fTip.position.set(-0.19, 0.235, 0);
+      faucetGroup.add(fTip);
+      propsGroup.add(faucetGroup);
+
+      // Upper cabinets along Right Wall: 365 | 365 | 730 (2x365) | 730 (2x365)
+      const rightUpStartZ = UPPER_D; // 0.365
+      const rightUpDepth = UPPER_D;  // 0.365
+      const rightUpX = TOTAL_W - rightUpDepth; // 3.665
+      const rightUpSegments = [0.365, 0.365, 0.365, 0.365, 0.365, 0.365]; // 2.19m total (0.365 -> 2.555)
+      const rightUpTotal = 2.19;
+
+      makeBox(rightUpDepth - 0.02, UPPER_H, rightUpTotal, 'carcassInside', rightUpX + 0.02 + (rightUpDepth - 0.02) / 2, UPPER_BOTTOM + UPPER_H / 2, rightUpStartZ + rightUpTotal / 2, rightGroup);
+      // Right upper end panel (white)
+      makeBox(rightUpDepth, UPPER_H, PANEL_T, 'whiteCab', rightUpX + rightUpDepth / 2, UPPER_BOTTOM + UPPER_H / 2, rightUpStartZ + rightUpTotal - PANEL_T / 2, rightGroup);
+      // Top crown/cap slab along right wall upper
+      makeBox(rightUpDepth, 0.04, rightUpTotal, 'whiteCab', rightUpX + rightUpDepth / 2, TALL_H + 0.02, rightUpStartZ + rightUpTotal / 2, rightGroup);
+
+      let uz = rightUpStartZ;
+      rightUpSegments.forEach((segW, idx) => {
+        const hingeLeft = idx % 2 === 0;
+        const p = new THREE.Group();
+        if (hingeLeft) {
+          p.position.set(rightUpX + 0.01, UPPER_BOTTOM + UPPER_H / 2, uz + 0.002);
+          makeBox(0.02, UPPER_H - 0.008, segW - 0.004, 'doorGrey', 0, 0, (segW - 0.004) / 2, p);
+          animatedDoors.push({ pivot: p, axis: 'y', angle: -1.05 });
+        } else {
+          p.position.set(rightUpX + 0.01, UPPER_BOTTOM + UPPER_H / 2, uz + segW - 0.002);
+          makeBox(0.02, UPPER_H - 0.008, segW - 0.004, 'doorGrey', 0, 0, -(segW - 0.004) / 2, p);
+          animatedDoors.push({ pivot: p, axis: 'y', angle: 1.05 });
+        }
+        rightGroup.add(p);
+        uz += segW;
+      });
+
+      // ============================================================
+      // 4. 3D DIMENSION LABELS (matching SketchUp drawing!)
+      // ============================================================
+      const dimPoints = [
+        { text: '4030 mm', pos: [2.015, 2.52, -0.05], major: true },
+        { text: '2290 mm', pos: [-0.28, 1.145, 0.41], major: true },
+        { text: '820 mm',  pos: [0.95, 2.40, 0.41], major: false },
+        { text: '420 mm',  pos: [-0.22, 2.15, 0.82], major: false },
+        { text: '400 mm',  pos: [-0.14, 1.82, 0.42], major: false },
+        { text: '1060 mm', pos: [0.53, 1.62, 0.90], major: false },
+        { text: '950 mm',  pos: [1.535, 1.62, 0.90], major: false },
+        { text: '200 mm',  pos: [2.11, 2.15, 0.25], major: false },
+        { text: '600 mm',  pos: [2.51, 1.92, 0.36], major: false },
+        { text: '840 mm',  pos: [3.23, 1.92, 0.42], major: false },
+        { text: '600 mm',  pos: [2.51, 0.48, 0.68], major: false },
+        { text: '530 mm',  pos: [3.02, 0.56, 0.68], major: false },
+        { text: '365 mm',  pos: [3.58, 1.92, 0.55], major: false },
+        { text: '365 mm',  pos: [3.58, 1.92, 0.92], major: false },
+        { text: '730 mm',  pos: [3.58, 1.92, 1.46], major: false },
+        { text: '730 mm',  pos: [3.58, 1.92, 2.19], major: false },
+        { text: '400 mm',  pos: [3.29, 0.30, 0.88], major: false },
+        { text: '950 mm',  pos: [3.26, 0.48, 1.50], major: false },
+        { text: '560 mm',  pos: [3.26, 0.48, 2.25], major: false },
+      ];
+
+      const dimElements = dimPoints.map(d => {
+        const el = document.createElement('div');
+        el.className = 'dim-tag' + (d.major ? ' major' : '');
+        el.textContent = d.text;
+        dimOverlay.appendChild(el);
+        return { el, local: new THREE.Vector3(...d.pos) };
+      });
+
+      // Subtle 3D dimension line for 4030mm & 2290mm
+      const dimLineMat = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
+      const dimLinesGroup = new THREE.Group();
+      function addDimLine(a, b) {
+        const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]);
+        dimLinesGroup.add(new THREE.Line(g, dimLineMat));
+      }
+      // Overall width 4030mm line
+      addDimLine([0, 2.46, 0], [4.03, 2.46, 0]);
+      addDimLine([0, 2.34, 0], [0, 2.52, 0]);
+      addDimLine([4.03, 2.34, 0], [4.03, 2.52, 0]);
+      // Overall height 2290mm line
+      addDimLine([-0.22, 0, 0.41], [-0.22, 2.29, 0.41]);
+      addDimLine([-0.30, 0, 0.41], [-0.05, 0, 0.41]);
+      addDimLine([-0.30, 2.29, 0.41], [-0.05, 2.29, 0.41]);
+      kitchenRoot.add(dimLinesGroup);
+
+      // ============================================================
+      // 5. CUSTOM ORBIT / PAN / ZOOM CONTROLS
+      // ============================================================
+      const state = {
+        theta: -0.42,       // horizontal angle
+        phi: 1.00,          // vertical angle from +Y
+        radius: 7.4,
+        target: new THREE.Vector3(0.15, 0.98, 0.0),
+        goalTheta: -0.42,
+        goalPhi: 1.00,
+        goalRadius: 7.4,
+        goalTarget: new THREE.Vector3(0.15, 0.98, 0.0),
+        showDims: true,
+        doorsOpen: false,
+        doorProgress: 0,
+        sketchMode: false,
+        showProps: true
+      };
+
+      const presets = {
+        iso:    { theta: -0.42, phi: 1.00, radius: 7.4, target: [0.15, 0.98, 0.0] },
+        front:  { theta: 0.0,   phi: 1.38, radius: 6.8, target: [0.0,  1.10, 0.0] },
+        top:    { theta: 0.0,   phi: 0.12, radius: 7.6, target: [0.0,  0.50, 0.0] },
+        sink:   { theta: -1.15, phi: 1.15, radius: 4.3, target: [1.35, 1.00, 0.25] },
+        fridge: { theta: 0.42,  phi: 1.25, radius: 4.8, target: [-1.0, 1.15, -0.55] }
+      };
+
+      function applyPreset(name) {
+        const p = presets[name];
+        if (!p) return;
+        state.goalTheta = p.theta;
+        state.goalPhi = p.phi;
+        state.goalRadius = p.radius;
+        state.goalTarget.set(p.target[0], p.target[1], p.target[2]);
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === name);
+        });
+      }
+
+      // Pointer drag/pinch handling
+      let isDragging = false;
+      let dragMode = 'orbit';
+      let lastX = 0, lastY = 0;
+      const activePointers = new Map();
+      let lastPinchDist = 0;
+
+      const dom = renderer.domElement;
+      dom.addEventListener('contextmenu', e => e.preventDefault());
+      dom.addEventListener('pointerdown', e => {
+        dom.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          isDragging = true;
+          dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+          lastX = e.clientX; lastY = e.clientY;
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        }
+      });
+
+      dom.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          if (lastPinchDist > 0) {
+            state.goalRadius = Math.max(2.2, Math.min(14, state.goalRadius - (dist - lastPinchDist) * 0.015));
+          }
+          lastPinchDist = dist;
+          return;
+        }
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+
+        if (dragMode === 'orbit') {
+          state.goalTheta -= dx * 0.007;
+          state.goalPhi = Math.max(0.08, Math.min(Math.PI / 2 - 0.04, state.goalPhi - dy * 0.007));
+        } else {
+          const panSpeed = state.goalRadius * 0.0014;
+          const forward = new THREE.Vector3();
+          camera.getWorldDirection(forward);
+          const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+          const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+          state.goalTarget.addScaledVector(right, -dx * panSpeed);
+          state.goalTarget.addScaledVector(up, dy * panSpeed);
+        }
+      });
+
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0) isDragging = false;
+        if (activePointers.size < 2) lastPinchDist = 0;
+        // 핀치(두 손가락) 후 한 손가락만 남았을 때 튀는 회전을 막기 위해 기준점을 갱신
+        if (activePointers.size === 1) {
+          const p = activePointers.values().next().value;
+          lastX = p.x; lastY = p.y;
+        }
+      }
+      dom.addEventListener('pointerup', endPointer);
+      dom.addEventListener('pointercancel', endPointer);
+
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        state.goalRadius = Math.max(2.2, Math.min(14, state.goalRadius + e.deltaY * 0.004));
+      }, { passive: false });
+
+      // ============================================================
+      // 6. UI BUTTON HANDLERS
+      // ============================================================
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.view));
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        applyPreset('iso');
+      });
+
+      const btnDims = document.getElementById('btn-dims');
+      btnDims.addEventListener('click', () => {
+        state.showDims = !state.showDims;
+        btnDims.classList.toggle('active', state.showDims);
+        dimOverlay.style.display = state.showDims ? 'block' : 'none';
+        dimLinesGroup.visible = state.showDims;
+      });
+
+      const btnDoors = document.getElementById('btn-doors');
+      btnDoors.addEventListener('click', () => {
+        state.doorsOpen = !state.doorsOpen;
+        btnDoors.classList.toggle('active', state.doorsOpen);
+        btnDoors.textContent = state.doorsOpen ? '문 닫기' : '문 열기';
+      });
+
+      state.palette = 'sage';
+      state.whiteDoors = true;
+
+      function applyPalette(name) {
+        const p = colorPalettes[name];
+        if (!p) return;
+        state.palette = name;
+        mats.whiteCab.color.setHex(p.whiteCab);
+        if (state.whiteDoors) {
+          mats.doorLight.color.setHex(0xfbfbfa);
+          mats.doorGrey.color.setHex(0xf8f8f6);
+        } else {
+          mats.doorLight.color.setHex(p.doorLight);
+          mats.doorGrey.color.setHex(p.doorGrey);
+        }
+        mats.counterTop.color.setHex(p.counterTop);
+        mats.tileGrey.color.setHex(p.tileTint);
+        mats.backsplash.color.setHex(p.backTint);
+        mats.upperTopTile.color.setHex(p.tileTint);
+        mats.hood.color.setHex(p.hood);
+        mats.plinth.color.setHex(p.plinth);
+        mats.fridgeBody.color.setHex(p.fridgeBody);
+
+        if (!state.sketchMode) {
+          floorMat.map = p.floorMap;
+          floorMat.color.setHex(p.floorColor);
+          floorMat.needsUpdate = true;
+          scene.background.setHex(p.bg);
+          gridHelper.visible = (name === 'mono');
+        }
+
+        document.querySelectorAll('.palette-btn').forEach(btn => {
+          const active = btn.dataset.palette === name;
+          btn.classList.toggle('active', active);
+          if (active) {
+            btn.className = 'palette-btn active flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-900 bg-slate-900 text-white whitespace-nowrap';
+          } else {
+            btn.className = 'palette-btn flex items-center gap-1.5 px-2 py-1 rounded-xl text-[11px] font-medium border border-slate-300/70 bg-white/70 text-slate-700 hover:bg-slate-100 whitespace-nowrap';
+          }
+        });
+      }
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.sketchMode) {
+            state.sketchMode = false;
+            btnStyle.classList.remove('active');
+            managedMeshes.forEach(m => {
+              const k = m.userData.matKey;
+              if (k && mats[k]) m.material = mats[k];
+            });
+            mats.edgeLine.opacity = 0.16;
+          }
+          applyPalette(btn.dataset.palette);
+        });
+      });
+
+      const btnWhiteDoors = document.getElementById('btn-white-doors');
+      btnWhiteDoors.addEventListener('click', () => {
+        state.whiteDoors = !state.whiteDoors;
+        btnWhiteDoors.classList.toggle('active', state.whiteDoors);
+        if (state.sketchMode) {
+          state.sketchMode = false;
+          btnStyle.classList.remove('active');
+          managedMeshes.forEach(m => {
+            const k = m.userData.matKey;
+            if (k && mats[k]) m.material = mats[k];
+          });
+          mats.edgeLine.opacity = 0.16;
+        }
+        applyPalette(state.palette);
+      });
+
+      // Apply default sage color palette with white doors immediately on load
+      applyPalette('sage');
+
+      const btnStyle = document.getElementById('btn-style');
+      btnStyle.addEventListener('click', () => {
+        state.sketchMode = !state.sketchMode;
+        btnStyle.classList.toggle('active', state.sketchMode);
+        const set = state.sketchMode ? sketchMats : mats;
+        managedMeshes.forEach(m => {
+          const k = m.userData.matKey;
+          if (k && set[k]) m.material = set[k];
+        });
+        mats.edgeLine.opacity = state.sketchMode ? 0.9 : 0.16;
+        if (state.sketchMode) {
+          scene.background.setHex(0xcfd1d4);
+          floorMat.map = null;
+          floorMat.color.setHex(0xc8cacd);
+          floorMat.needsUpdate = true;
+          gridHelper.visible = true;
+        } else {
+          applyPalette(state.palette);
+        }
+      });
+
+      const btnProps = document.getElementById('btn-props');
+      btnProps.addEventListener('click', () => {
+        state.showProps = !state.showProps;
+        btnProps.classList.toggle('active', state.showProps);
+        propsGroup.visible = state.showProps;
+      });
+
+      const specPanel = document.getElementById('spec-panel');
+      document.getElementById('btn-toggle-spec').addEventListener('click', () => {
+        specPanel.classList.toggle('hidden');
+      });
+      document.getElementById('btn-close-spec').addEventListener('click', () => {
+        specPanel.classList.add('hidden');
+      });
+
+      // ============================================================
+      // 7. ANIMATION LOOP & RESPONSIVE RESIZE
+      // ============================================================
+      function updateDimensionsOverlay() {
+        if (!state.showDims) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const worldPos = new THREE.Vector3();
+
+        dimElements.forEach(({ el, local }) => {
+          worldPos.copy(local).add(kitchenRoot.position);
+          worldPos.project(camera);
+          const visible = worldPos.z > -1 && worldPos.z < 1 &&
+            worldPos.x >= -1.05 && worldPos.x <= 1.05 &&
+            worldPos.y >= -1.05 && worldPos.y <= 1.05;
+          if (!visible) {
+            el.style.opacity = '0';
+            return;
+          }
+          const sx = (worldPos.x * 0.5 + 0.5) * w;
+          const sy = (-worldPos.y * 0.5 + 0.5) * h;
+          el.style.opacity = '1';
+          el.style.left = sx + 'px';
+          el.style.top = sy + 'px';
+        });
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // Smooth camera damping
+        const lerp = 0.12;
+        state.theta += (state.goalTheta - state.theta) * lerp;
+        state.phi += (state.goalPhi - state.phi) * lerp;
+        state.radius += (state.goalRadius - state.radius) * lerp;
+        state.target.lerp(state.goalTarget, lerp);
+
+        const sinPhi = Math.sin(state.phi);
+        camera.position.set(
+          state.target.x + state.radius * sinPhi * Math.sin(state.theta),
+          state.target.y + state.radius * Math.cos(state.phi),
+          state.target.z + state.radius * sinPhi * Math.cos(state.theta)
+        );
+        camera.lookAt(state.target);
+
+        // Smooth doors / drawers animation
+        const targetDoor = state.doorsOpen ? 1 : 0;
+        if (Math.abs(targetDoor - state.doorProgress) > 0.001) {
+          state.doorProgress += (targetDoor - state.doorProgress) * 0.12;
+          animatedDoors.forEach(d => {
+            d.pivot.rotation[d.axis] = d.angle * state.doorProgress;
+          });
+          animatedDrawers.forEach(dr => {
+            dr.group.position.z = dr.baseZ + dr.maxPull * state.doorProgress;
+          });
+        }
+
+        renderer.render(scene, camera);
+        updateDimensionsOverlay();
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
