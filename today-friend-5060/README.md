@@ -47,6 +47,7 @@
 ## 검증
 
 - `test_supabase.py` — Playwright E2E(모바일 390px): 비로그인 둘러보기·예시 신청, 회원 2명 실제 가입→프로필 등록→신청→취소→거절→다시 신청→수락→오픈채팅 링크 공개→신고→수정→새로고침 유지→삭제, REST RLS 확인(비인가 수정·위조 신고 차단 등).
+- `test_optional_kakao.py` — 카카오톡 오픈채팅 링크 '선택' 항목 전용 E2E: 라벨·안내 문구, 빈 링크로 저장(`profile_contacts` row 없음), 잘못된 링크 형식 오류, 상대가 수락했는데 링크 미등록일 때 안내 문구, 나중에 링크 추가·삭제(DB row 생성·삭제). 결과물: `proof/opt_local/`(로컬), `proof/opt_live/`(라이브).
 - 결과물: `proof/supa_local/` (로컬), `proof/live_supa/` (라이브), 대표 스크린샷 `proof/live_supabase_ready.png`.
 
 ## 주의
