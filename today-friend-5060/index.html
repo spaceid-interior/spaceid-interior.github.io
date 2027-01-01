@@ -342,7 +342,7 @@ input.invalid,select.invalid,textarea.invalid{border-color:var(--red); backgroun
     </div>
 
     <div class="list-head">
-      <p id="resultSummary" class="result-summary" aria-live="polite">예시 프로필 17명</p>
+      <p id="resultSummary" class="result-summary" aria-live="polite">예시 프로필 16명</p>
       <button type="button" class="btn-link" id="resetFilters" hidden>조건 초기화</button>
     </div>
 
@@ -510,7 +510,6 @@ var HOBBY_EMOJI = {'등산':'⛰️','낚시':'🎣','라이딩':'🚲','파크�
 var AGES = ['50대 초반','50대 후반','60대 초반','60대 후반'];
 var PROFILES = [
   {id:'ex1',  nick:'산바람',     age:'50대 후반', region:'인천 부평', hobbies:['등산','걷기'],   intro:'주말마다 계양산·원적산 걷고 커피 한 잔 해요.',            when:'주말 오전',        color:'g'},
-  {id:'ex2',  nick:'강태공',     age:'60대 초반', region:'인천 계양', hobbies:['낚시'],          intro:'아라뱃길·소래포구 주말 낚시 같이 가실 분 찾아요.',        when:'토요일 새벽·오전', color:'b'},
   {id:'ex3',  nick:'바람자전거', age:'50대 후반', region:'부천',      hobbies:['라이딩'],        intro:'굴포천~아라뱃길 주 2회 라이딩해요. 초보도 환영해요.',      when:'화·목 아침',       color:'o'},
   {id:'ex4',  nick:'파크골프왕', age:'60대 후반', region:'인천 부평', hobbies:['파크골프'],      intro:'부평 파크골프장에서 편하게 치실 분 찾아요.',              when:'월·수·금 오전',    color:'g'},
   {id:'ex5',  nick:'들꽃산책',   age:'50대 초반', region:'서울 강서', hobbies:['걷기','카페'],   intro:'봉제산·우장산 산책하고 카페에서 수다 떨어요.',            when:'평일 오전',        color:'p'},
@@ -521,9 +520,9 @@ var PROFILES = [
   {id:'ex10', nick:'한강라이더', age:'60대 초반', region:'서울 강서', hobbies:['라이딩','걷기'], intro:'한강 자전거길 20~30km 편한 속도로 달려요.',              when:'주말 오전',        color:'o'},
   {id:'ex11', nick:'잔디벗',     age:'60대 후반', region:'부천',      hobbies:['파크골프'],      intro:'부천 상동 파크골프장에서 화·목·토 오전에 가볍게 한 라운드 같이 해요. 초보도 환영해요.', when:'화·목·토 오전', color:'p'},
   {id:'ex12', nick:'원미산바람', age:'50대 초반', region:'부천',      hobbies:['등산'],          intro:'원미산·성주산 둘레길 아침에 천천히 올라요. 숨 고르며 얘기 나눠요.',          when:'월·수·금 아침',    color:'g'},
-  {id:'ex13', nick:'굴포천낚시꾼', age:'60대 후반', region:'부천',     hobbies:['낚시'],          intro:'굴포천·아라뱃길 수로에서 붕어·피라미 워킹 낚시해요. 준비물은 가볍게요.',   when:'토요일 오전',      color:'b'},
+  {id:'ex13', nick:'소래선상',   age:'60대 후반', region:'부천',     hobbies:['낚시'],          intro:'소래포구에서 서해 선상 낚시 같이 가요. 배 타고 편하게 낚싯대 드려요.',   when:'토요일 오전',      color:'b'},
   {id:'ex14', nick:'호수카페',   age:'50대 초반', region:'부천',      hobbies:['카페','걷기'],   intro:'상동호수공원 한 바퀴 걷고 조용한 카페에서 커피 한 잔 해요.',                when:'수·목 오후',       color:'o'},
-  {id:'ex15', nick:'아라낚시',   age:'60대 초반', region:'인천 부평', hobbies:['낚시'],          intro:'부평 굴포천과 아라뱃길에서 주말 아침 낚싯대 편하게 드리워요.',              when:'일요일 오전',      color:'b'},
+  {id:'ex15', nick:'영종갯바위', age:'60대 초반', region:'인천 부평', hobbies:['낚시'],          intro:'영종도 갯바위·인천 앞바다에서 주말 아침 낚시해요. 안전 조끼 챙겨요.',        when:'일요일 오전',      color:'b'},
   {id:'ex16', nick:'부평라이더', age:'60대 후반', region:'인천 부평', hobbies:['라이딩'],        intro:'부평~굴포천~아라뱃길 자전거길 주 2회 달려요. 속도는 편하게요.',              when:'화·목 아침',       color:'o'},
   {id:'ex17', nick:'부평미식가', age:'50대 후반', region:'인천 부평', hobbies:['맛집','카페'],   intro:'부평시장·문화의거리 숨은 맛집 같이 다녀요. 커피는 덤이에요.',                when:'화·토 점심',       color:'p'}
 ];
