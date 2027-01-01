@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="ko" data-font="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘친구 5060 — 동네·취미로 만나는 건전한 친구 (체험판)</title>
+<meta name="description" content="오늘친구 5060은 5060 중장년이 동네와 취미(등산·낚시·라이딩·파크골프·걷기·맛집·카페)로 건전한 친구를 찾아보는 무료 체험판 웹 프로토타입입니다. 큰 글씨·큰 버튼으로 프로필 등록, 친구 찾기, 함께해요 신청, 카카오톡 오픈채팅 연결 흐름을 미리 체험해 보세요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1E5A47">
+<link rel="canonical" href="https://spaceid-interior.github.io/today-friend-5060/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘친구 5060">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘친구 5060 — 동네·취미로 만나는 건전한 친구 (체험판)">
+<meta property="og:description" content="등산·낚시·라이딩·파크골프·걷기·맛집·카페. 동네에서 건강한 취미 친구를 찾아보는 큰 글씨 무료 체험판.">
+<meta property="og:url" content="https://spaceid-interior.github.io/today-friend-5060/">
+<meta property="og:image" content="https://spaceid-interior.github.io/today-friend-5060/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘친구 5060 — 동네·취미로 만나는 건전한 친구, 무료 체험판">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘친구 5060 — 동네·취미로 만나는 건전한 친구 (체험판)">
+<meta name="twitter:description" content="등산·낚시·라이딩·파크골프·걷기·맛집·카페. 동네에서 건강한 취미 친구를 찾아보는 큰 글씨 무료 체험판.">
+<meta name="twitter:image" content="https://spaceid-interior.github.io/today-friend-5060/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"오늘친구 5060","url":"https://spaceid-interior.github.io/today-friend-5060/","inLanguage":"ko","isAccessibleForFree":true,"description":"5060 동네·취미 친목 친구 매칭 체험판 — 큰 글씨 무료 웹 프로토타입"}</script>
+<script>
+(function(){try{var raw=localStorage.getItem('todayfriend5060_v1');if(raw){var s=JSON.parse(raw);if(s&&['normal','large','xlarge'].indexOf(s.font)>=0){document.documentElement.setAttribute('data-font',s.font);}}}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#FAF8F4; --soft:#F2EDE3; --card:#FFFFFF;
+  --green:#1E5A47; --green-d:#154234; --green-soft:#E7F0EC; --green-line:#BCD5CA;
+  --coral:#D96B43; --coral-d:#B94F2B; --coral-dh:#9E4021; --coral-soft:#FCEBE3; --coral-line:#F0C9B8;
+  --ink:#22201B; --ink2:#57534A; --line:#E3DDD0; --line-d:#CBC2B0;
+  --amber-bg:#FFF6DE; --amber-line:#E8D59C; --amber-ink:#5C4200;
+  --red:#A4231C; --red-bg:#B3261E; --red-soft:#FBE9E7;
+  --focus:#0B57D0; --radius:18px;
+  --shadow:0 2px 10px rgba(34,32,27,.06);
+}
+html{font-size:18px; -webkit-text-size-adjust:100%; scroll-padding-top:86px}
+html[data-font="large"]{font-size:20px}
+html[data-font="xlarge"]{font-size:23px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:1rem; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; -webkit-text-size-adjust:100%}
+body.modal-open{overflow:hidden}
+h1,h2,h3,p,ul,ol,fieldset,legend{margin:0; padding:0}
+ul,ol{list-style:none}
+fieldset{border:0; min-width:0}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+a{color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.ic{width:1.25em; height:1.25em; flex:0 0 auto; display:inline-block; vertical-align:-.22em}
+.ic-sm{width:1.05em; height:1.05em; vertical-align:-.15em}
+.wrap{max-width:780px; margin:0 auto; padding:0 .95rem}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.skip{position:absolute; left:-999px; top:0; z-index:200; background:var(--green); color:#fff; padding:.6rem 1rem; border-radius:0 0 12px 0; font-weight:800}
+.skip:focus{left:0}
+
+/* header */
+.site-head{background:var(--bg)}
+.head-row{display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.8rem; padding-bottom:.7rem}
+.brand{display:flex; align-items:center; gap:.7rem; min-width:0}
+.logo{width:3rem; height:3rem; flex:0 0 auto; display:block}
+.logo svg{width:100%; height:100%; display:block}
+.brand-text h1{font-size:1.5rem; font-weight:900; letter-spacing:-.02em; line-height:1.15; color:var(--green)}
+.brand-5060{color:var(--coral-d)}
+.brand-text p{font-size:.9rem; color:var(--ink2); font-weight:600; margin-top:.1rem}
+.icon-btn{width:3.1rem; height:3.1rem; min-width:48px; min-height:48px; border-radius:50%; border:2px solid var(--line-d); background:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:1.3rem; flex:0 0 auto}
+.icon-btn:active{background:var(--soft)}
+.tabbar{position:sticky; top:0; z-index:40; background:rgba(250,248,244,.97); border-bottom:2px solid var(--line)}
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem}
+.tab{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; min-height:64px; padding:.4rem .2rem .45rem; background:transparent; border:0; border-bottom:4px solid transparent; color:var(--ink2); font-weight:700; font-size:.95rem; line-height:1.2; text-align:center; margin-bottom:-2px}
+.tab .ic{font-size:1.15rem}
+.tab.active{color:var(--green); border-bottom-color:var(--green); font-weight:900}
+.tab-badge{position:absolute; top:.25rem; right:6%; min-width:1.4rem; height:1.4rem; padding:0 .32rem; border-radius:999px; background:var(--coral-d); color:#fff; font-size:.82rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1}
+
+/* main */
+.main{padding-top:1rem; padding-bottom:1.2rem; display:flex; flex-direction:column; gap:1rem}
+.panel{display:flex; flex-direction:column; gap:.9rem}
+.panel-head h2{font-size:1.45rem; font-weight:900; color:var(--ink); letter-spacing:-.02em; line-height:1.3}
+.panel-sub{font-size:.95rem; color:var(--ink2); margin-top:.2rem}
+
+/* filters */
+.filters{background:#fff; border:2px solid var(--line); border-radius:var(--radius); padding:.85rem .9rem; display:flex; flex-direction:column; gap:.75rem; box-shadow:var(--shadow)}
+.filter-label{display:block; font-size:.9rem; font-weight:800; color:var(--green); margin-bottom:.35rem}
+.chips{display:flex; flex-wrap:wrap; gap:.45rem}
+.chip{min-height:48px; padding:.4rem .85rem; border-radius:999px; border:2px solid var(--line-d); background:#fff; color:var(--ink); font-size:.95rem; font-weight:700; display:inline-flex; align-items:center; gap:.3rem; line-height:1.2}
+.chip.active{background:var(--green); border-color:var(--green); color:#fff}
+.chip.active:focus-visible{outline-color:#0B57D0}
+
+/* sample note */
+.sample-note{display:flex; gap:.55rem; align-items:flex-start; background:var(--amber-bg); border:2px solid var(--amber-line); color:var(--amber-ink); border-radius:14px; padding:.7rem .85rem; font-size:.92rem; font-weight:600; line-height:1.55}
+.sample-note .ic{margin-top:.18rem}
+.list-head{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap}
+.result-summary{font-weight:800; font-size:.95rem; color:var(--ink)}
+.btn-link{background:none; border:0; padding:.35rem .3rem; min-height:44px; color:var(--green); font-weight:800; text-decoration:underline; text-underline-offset:3px; font-size:.95rem; display:inline-flex; align-items:center; gap:.25rem}
+
+/* cards */
+.card-list{display:grid; grid-template-columns:1fr; gap:.8rem}
+.card{background:#fff; border:2px solid var(--line); border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.55rem}
+@media (min-width:640px){ .card-list{grid-template-columns:1fr 1fr} }
+.card-top{display:flex; align-items:center; gap:.7rem}
+.avatar{width:3.1rem; height:3.1rem; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:1.25rem; flex:0 0 auto; line-height:1}
+.av-g{background:#1E5A47} .av-b{background:#2A5C7A} .av-o{background:#B94F2B} .av-p{background:#6B4C7A}
+.who{flex:1 1 auto; min-width:0}
+.name-row{display:flex; align-items:center; gap:.45rem; flex-wrap:wrap}
+.nick{font-size:1.15rem; font-weight:900; line-height:1.3}
+.age{font-size:.88rem; color:var(--green); font-weight:800; background:var(--green-soft); padding:.05rem .5rem; border-radius:999px; white-space:nowrap}
+.region{display:flex; align-items:center; gap:.25rem; font-size:.92rem; color:var(--ink2); font-weight:600; margin-top:.1rem}
+.badge-sample{flex:0 0 auto; align-self:flex-start; background:var(--amber-bg); border:1.5px solid var(--amber-line); color:var(--amber-ink); font-size:.86rem; font-weight:800; padding:.15rem .5rem; border-radius:8px; white-space:nowrap}
+.badge-me{flex:0 0 auto; align-self:flex-start; background:var(--green); color:#fff; font-size:.86rem; font-weight:800; padding:.2rem .55rem; border-radius:8px; white-space:nowrap}
+.intro{font-size:1rem; color:var(--ink); font-weight:500; line-height:1.55}
+.tags{display:flex; flex-wrap:wrap; gap:.35rem}
+.tag{background:var(--green-soft); color:var(--green); font-weight:800; font-size:.9rem; padding:.2rem .6rem; border-radius:999px; border:1.5px solid var(--green-line)}
+.when{display:flex; align-items:center; gap:.3rem; font-size:.92rem; color:var(--ink2)}
+.when strong{color:var(--ink)}
+.card-actions{display:flex; align-items:center; gap:.3rem; margin-top:.15rem}
+.card-actions .btn-send{flex:1 1 auto}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:52px; padding:.55rem 1rem; border-radius:14px; border:2px solid transparent; font-weight:800; font-size:1rem; line-height:1.25; text-align:center; text-decoration:none; transition:background-color .15s,transform .05s}
+.btn:active{transform:scale(.985)}
+.btn-coral{background:var(--coral-d); color:#fff}
+.btn-coral:hover{background:var(--coral-dh)}
+.btn-green{background:var(--green); color:#fff}
+.btn-green:hover{background:var(--green-d)}
+.btn-outline{background:#fff; border-color:var(--green); color:var(--green)}
+.btn-ghost{background:#fff; border-color:var(--line-d); color:var(--ink)}
+.btn-sent{background:var(--green-soft); border-color:var(--green-line); color:var(--green)}
+.btn-danger{background:var(--red-bg); color:#fff}
+.btn-big{min-height:58px; font-size:1.08rem; width:100%}
+.btn-sm{min-height:48px; padding:.4rem .8rem; font-size:.92rem; border-radius:12px}
+.report-btn{color:var(--ink2); text-decoration:underline; text-underline-offset:2px; border:2px solid transparent; border-radius:10px; padding:.4rem .5rem; font-weight:700; font-size:.92rem; min-height:48px; display:inline-flex; align-items:center; gap:.25rem; background:none}
+.report-btn:hover{background:var(--soft)}
+
+/* my card */
+.my-card{border:3px solid var(--green); background:#FBFDFC}
+.my-foot{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; border-top:1.5px dashed var(--line-d); padding-top:.6rem}
+.my-note{display:inline-flex; align-items:center; gap:.25rem; font-size:.9rem; font-weight:700; color:var(--green)}
+.muted{color:var(--ink2); font-size:.9rem}
+
+/* empty */
+.empty{background:#fff; border:2px dashed var(--line-d); border-radius:var(--radius); padding:1.5rem 1rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.5rem}
+.empty-ic{width:3.2rem; height:3.2rem; border-radius:50%; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.4rem}
+
+/* profile form */
+.saved-state{display:flex; gap:.45rem; align-items:center; background:var(--green-soft); border:2px solid var(--green-line); color:var(--green-d); border-radius:14px; padding:.65rem .85rem; font-size:.95rem; font-weight:600}
+#profileForm{display:flex; flex-direction:column; gap:1.05rem; background:#fff; border:2px solid var(--line); border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow)}
+.field{display:flex; flex-direction:column; gap:.3rem}
+.field label,.field legend{font-weight:800; font-size:1rem; display:block; padding:0}
+.req{display:inline-block; font-size:.82rem; font-weight:800; color:#fff; background:var(--green); border-radius:6px; padding:.05rem .4rem; margin-left:.25rem; vertical-align:.1em}
+.req.optional{background:var(--ink2)}
+.hint{font-size:.9rem; color:var(--ink2); line-height:1.5}
+input[type="text"],input[type="url"],select,textarea{width:100%; min-height:54px; padding:.6rem .8rem; border:2px solid var(--line-d); border-radius:12px; background:#fff; color:var(--ink); font:inherit; font-size:1rem; line-height:1.4}
+textarea{min-height:84px; resize:vertical}
+select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357534A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .8rem center; background-size:1.15rem; padding-right:2.6rem}
+input::placeholder,textarea::placeholder{color:#6F6A5E; opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--red); background:#FFF9F8}
+.err{color:var(--red); font-size:.9rem; font-weight:700; line-height:1.45}
+.err:empty{display:none}
+.counter{font-size:.85rem; color:var(--ink2); text-align:right; margin-top:-.15rem}
+.age-grid{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.15rem}
+.age-opt,.radio-opt{position:relative; display:block}
+.age-opt input,.radio-opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0}
+.age-pill,.radio-pill{display:flex; align-items:center; justify-content:center; min-height:52px; padding:.5rem .7rem; border:2px solid var(--line-d); border-radius:14px; background:#fff; font-weight:700; font-size:.97rem; line-height:1.35; cursor:pointer; text-align:center}
+.age-opt input:checked + .age-pill,.radio-opt input:checked + .radio-pill{background:var(--green); border-color:var(--green); color:#fff}
+.age-opt input:focus-visible + .age-pill,.radio-opt input:focus-visible + .radio-pill{outline:3px solid var(--focus); outline-offset:2px}
+.radio-list{display:flex; flex-direction:column; gap:.45rem}
+.radio-pill{justify-content:flex-start; text-align:left}
+.mini-note{display:flex; gap:.4rem; align-items:flex-start; background:var(--soft); border-radius:12px; padding:.6rem .75rem; font-size:.9rem; color:var(--ink2); line-height:1.5}
+.form-actions{display:flex; flex-direction:column; gap:.6rem; margin-top:.2rem}
+
+/* sent tab */
+.flow{display:grid; grid-template-columns:1fr; gap:.5rem}
+.flow li{display:flex; gap:.65rem; align-items:center; background:#fff; border:2px solid var(--line); border-radius:14px; padding:.65rem .8rem}
+.flow-num{width:2.1rem; height:2.1rem; border-radius:50%; background:var(--green); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:1rem}
+.flow strong{display:block; font-size:.98rem; line-height:1.35}
+.flow small{display:block; font-size:.88rem; color:var(--ink2); line-height:1.4}
+.flow-note{font-size:.9rem; color:var(--amber-ink); background:var(--amber-bg); border:2px solid var(--amber-line); border-radius:12px; padding:.55rem .8rem; font-weight:600; line-height:1.5}
+.sec-title{font-size:1.15rem; font-weight:900; display:flex; align-items:center; gap:.5rem; margin-top:.3rem}
+.count-chip{background:var(--green-soft); border:1.5px solid var(--green-line); color:var(--green); font-size:.88rem; font-weight:800; padding:.05rem .55rem; border-radius:999px}
+.sent-msg{display:flex; gap:.4rem; align-items:flex-start; background:var(--soft); border-radius:12px; padding:.6rem .75rem; font-size:.98rem; font-weight:600; line-height:1.5}
+.sent-foot{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap}
+.status-pill{display:inline-flex; align-items:center; gap:.25rem; background:var(--green-soft); border:1.5px solid var(--green-line); color:var(--green); font-size:.9rem; font-weight:800; padding:.2rem .6rem; border-radius:999px}
+.notice-list{display:flex; flex-direction:column; gap:.5rem}
+.notice-item{display:flex; gap:.6rem; align-items:flex-start; background:#fff; border:2px solid var(--line); border-radius:14px; padding:.7rem .85rem}
+.n-dot{width:.65rem; height:.65rem; border-radius:50%; background:var(--coral-d); flex:0 0 auto; margin-top:.5rem}
+.n-body p{font-size:.95rem; font-weight:600; line-height:1.5}
+.n-time{display:block; font-size:.88rem; color:var(--ink2); margin-top:.1rem}
+
+/* banners */
+.banner{display:flex; gap:.7rem; align-items:flex-start; border-radius:var(--radius); padding:.9rem 1rem; margin-top:.2rem}
+.banner h3{font-size:1.02rem; font-weight:900; margin-bottom:.15rem; line-height:1.4}
+.banner p{font-size:.93rem; line-height:1.55}
+.b-ic{font-size:1.5rem; margin-top:.1rem}
+.banner-info{background:var(--amber-bg); border:2px solid var(--amber-line); color:var(--amber-ink)}
+.banner-safety{background:var(--green-soft); border:2px solid var(--green-line); color:var(--green-d)}
+.banner-safety p{color:#23483A}
+.banner-safety .btn{margin-top:.55rem}
+
+/* footer */
+.site-foot{background:var(--soft); border-top:2px solid var(--line); padding:1rem 0 calc(1.4rem + env(safe-area-inset-bottom)); margin-top:.6rem}
+.foot-in{display:flex; flex-direction:column; gap:.45rem}
+.plan-preview{display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; font-size:.95rem; font-weight:800; color:var(--ink)}
+.plan-preview .btn-link{font-size:.92rem}
+.foot-note{font-size:.88rem; color:var(--ink2); line-height:1.5}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:calc(1.1rem + env(safe-area-inset-bottom)); transform:translate(-50%,12px); max-width:min(92vw,30rem); background:var(--green); color:#fff; font-weight:800; font-size:.95rem; line-height:1.45; padding:.75rem 1.05rem; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.22); z-index:140; text-align:center; opacity:0; transition:opacity .2s,transform .2s; pointer-events:none}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* modal */
+.modal-root{position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center}
+.modal-backdrop{position:absolute; inset:0; background:rgba(20,26,22,.55)}
+.modal{position:relative; background:#fff; width:100%; max-width:560px; max-height:90vh; max-height:90dvh; overflow-y:auto; border-radius:22px 22px 0 0; padding:1.05rem 1rem calc(1.1rem + env(safe-area-inset-bottom)); box-shadow:0 -6px 30px rgba(0,0,0,.2); display:flex; flex-direction:column; gap:.7rem; outline:none}
+@media (min-width:640px){ .modal-root{align-items:center; padding:1rem} .modal{border-radius:22px; padding:1.2rem} }
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:.6rem}
+.modal-head h2{font-size:1.25rem; font-weight:900; line-height:1.35; letter-spacing:-.01em}
+.modal-x{width:2.75rem; height:2.75rem; min-width:44px; min-height:44px; border-radius:50%; border:2px solid var(--line); background:#fff; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:1.1rem}
+.modal-body{display:flex; flex-direction:column; gap:.8rem}
+.modal-actions{display:flex; flex-direction:column-reverse; gap:.5rem; margin-top:.25rem}
+.modal-actions .btn{width:100%}
+@media (min-width:480px){ .modal-actions{flex-direction:row; justify-content:flex-end} .modal-actions .btn{width:auto; flex:1 1 0; max-width:230px} }
+.m-lead{font-size:1rem; font-weight:600; line-height:1.55}
+.m-meta{display:block; font-size:.9rem; color:var(--ink2); font-weight:600}
+.m-fieldset{display:flex; flex-direction:column; gap:.45rem}
+.m-fieldset legend{font-weight:800; font-size:.98rem; margin-bottom:.15rem}
+.greet-list{display:flex; flex-direction:column; gap:.45rem}
+.greet-opt{min-height:48px; text-align:left; border:2px solid var(--line-d); background:#fff; border-radius:12px; padding:.5rem .8rem; font-weight:700; font-size:.95rem; line-height:1.4}
+.greet-opt.active{border-color:var(--green); background:var(--green-soft); color:var(--green-d)}
+.m-label{font-weight:800; font-size:.95rem; margin-top:.15rem}
+.opt{font-weight:600; color:var(--ink2); font-size:.88rem}
+.confirm-body p{font-size:.98rem; line-height:1.6}
+.saved-box{display:flex; flex-direction:column; gap:.65rem}
+.saved-ic{width:3.4rem; height:3.4rem; border-radius:50%; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin:0 auto}
+.saved-msg{text-align:center; font-size:1.02rem; font-weight:600}
+.saved-summary{background:var(--soft); border-radius:14px; padding:.65rem .8rem; display:flex; flex-direction:column; gap:.35rem}
+.saved-row{display:flex; gap:.6rem; font-size:.95rem; line-height:1.45}
+.saved-k{flex:0 0 6.2em; color:var(--ink2); font-weight:700}
+.m-block{display:flex; flex-direction:column; gap:.35rem}
+.m-block h3{font-size:1.02rem; font-weight:900; color:var(--green-d); line-height:1.4}
+.m-block p{font-size:.95rem; line-height:1.6}
+.m-list{display:flex; flex-direction:column; gap:.4rem}
+.m-list li{position:relative; padding-left:1.05rem; font-size:.95rem; line-height:1.55}
+.m-list li::before{content:""; position:absolute; left:.15rem; top:.62em; width:.38rem; height:.38rem; border-radius:50%; background:var(--coral-d)}
+.plan-box{background:var(--amber-bg); border:2px solid var(--amber-line); border-radius:14px; padding:.75rem .85rem; color:var(--amber-ink)}
+.plan-box h3{color:var(--amber-ink)}
+.plan-box .m-list li::before{background:var(--amber-ink)}
+.plan-box .hint{color:#5C4200}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem}
+.seg-btn{min-height:50px; border-radius:12px; border:2px solid var(--line-d); background:#fff; font-weight:800; font-size:.95rem; padding:.4rem .3rem}
+.seg-btn.on{background:var(--green); border-color:var(--green); color:#fff}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 20c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 13h5l1.5 2.5h3L15 13h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.8-3.1 8.1-7.5 9.5-4.4-1.4-7.5-4.7-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 20c0-3.6 3.1-6 7-6 1.6 0 3 .4 4.2 1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 13v6M16 16h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48">
+          <rect width="48" height="48" rx="14" fill="#1E5A47"/>
+          <circle cx="24" cy="17" r="6.2" fill="#FAF8F4"/>
+          <path d="M11.5 39c0-6.2 5.2-10 12.5-10s12.5 3.8 12.5 10z" fill="#FAF8F4"/>
+          <circle cx="37" cy="11.5" r="5" fill="#D96B43"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>오늘친구 <span class="brand-5060">5060</span></h1>
+        <p>동네·취미로 만나는 건전한 친구</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="openSettings" aria-label="안내 및 설정 열기">
+      <svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>
+    </button>
+  </div>
+  <div class="tabbar">
+    <nav class="wrap tabs" role="tablist" aria-label="오늘친구 5060 메뉴">
+      <button type="button" class="tab active" role="tab" id="tab-find" data-tab="find" aria-selected="true" aria-controls="panel-find" tabindex="0">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>친구 찾기</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-profile" data-tab="profile" aria-selected="false" aria-controls="panel-profile" tabindex="-1">
+        <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>내 프로필</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-sent" data-tab="sent" aria-selected="false" aria-controls="panel-sent" tabindex="-1">
+        <svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>보낸 신청</span><span class="tab-badge" id="sentBadge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap main">
+
+  <!-- ============ 친구 찾기 ============ -->
+  <section class="panel" id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+    <div class="panel-head">
+      <h2>친구 찾기</h2>
+      <p class="panel-sub">지역과 취미를 골라, 마음이 맞는 동네 친구를 찾아보세요.</p>
+    </div>
+
+    <section id="myCardSlot" aria-label="내 프로필 카드" hidden></section>
+
+    <section class="filters" aria-label="검색 조건">
+      <div class="filter-block">
+        <span class="filter-label" id="lbl-region">지역</span>
+        <div class="chips" id="regionChips" role="group" aria-labelledby="lbl-region"></div>
+      </div>
+      <div class="filter-block">
+        <span class="filter-label" id="lbl-hobby">취미</span>
+        <div class="chips" id="hobbyChips" role="group" aria-labelledby="lbl-hobby"></div>
+      </div>
+    </section>
+
+    <div class="sample-note" role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+      <p>아래 프로필은 화면 체험을 위한 <strong>체험용 예시 프로필</strong>(가상의 인물)입니다.</p>
+    </div>
+
+    <div class="list-head">
+      <p id="resultSummary" class="result-summary" aria-live="polite">예시 프로필 10명</p>
+      <button type="button" class="btn-link" id="resetFilters" hidden>조건 초기화</button>
+    </div>
+
+    <ul class="card-list" id="friendList"></ul>
+
+    <div class="empty" id="emptyFriends" hidden>
+      <div class="empty-ic" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></div>
+      <p><strong>조건에 맞는 예시 프로필이 없어요.</strong></p>
+      <p class="muted">지역이나 취미를 ‘전체’로 바꿔 보세요.</p>
+      <button type="button" class="btn btn-outline" id="emptyReset">전체 프로필 보기</button>
+    </div>
+  </section>
+
+  <!-- ============ 내 프로필 등록 ============ -->
+  <section class="panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <div class="panel-head">
+      <h2>내 프로필 등록</h2>
+      <p class="panel-sub">저장하면 <strong>친구 찾기</strong> 맨 위에 내 카드가 보여요. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+    </div>
+
+    <p class="saved-state" id="profileState" hidden></p>
+
+    <form id="profileForm" novalidate>
+      <div class="field">
+        <label for="nick">닉네임 <span class="req">필수</span></label>
+        <p class="hint">실명·전화번호 대신 부르기 편한 별명을 적어 주세요. (2~10자)</p>
+        <input id="nick" name="nick" type="text" maxlength="12" autocomplete="off" placeholder="예) 산바람" required aria-describedby="err-nick">
+        <p class="err" id="err-nick" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>출생연대 <span class="req">필수</span></legend>
+        <div class="age-grid" id="ageChoices">
+          <label class="age-opt"><input type="radio" name="age" value="50대 초반"><span class="age-pill">50대 초반</span></label>
+          <label class="age-opt"><input type="radio" name="age" value="50대 후반"><span class="age-pill">50대 후반</span></label>
+          <label class="age-opt"><input type="radio" name="age" value="60대 초반"><span class="age-pill">60대 초반</span></label>
+          <label class="age-opt"><input type="radio" name="age" value="60대 후반"><span class="age-pill">60대 후반</span></label>
+        </div>
+        <p class="err" id="err-age" role="alert"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="region">지역 <span class="req">필수</span></label>
+        <select id="region" name="region" required aria-describedby="err-region">
+          <option value="">지역을 골라 주세요</option>
+          <option value="인천 부평">인천 부평</option>
+          <option value="인천 계양">인천 계양</option>
+          <option value="부천">부천</option>
+          <option value="서울 강서">서울 강서</option>
+          <option value="경기">경기</option>
+        </select>
+        <p class="err" id="err-region" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>관심 취미 <span class="req">1~3개</span></legend>
+        <p class="hint">1개 이상 3개까지 고를 수 있어요. (<span id="hobbyCount">0</span>/3)</p>
+        <div class="chips" id="myHobbyChips" role="group" aria-label="관심 취미 선택"></div>
+        <p class="err" id="err-hobbies" role="alert"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="intro">한 줄 소개 <span class="req optional">선택</span></label>
+        <p class="hint">어떤 활동을 좋아하는지 한 줄로 적어 보세요. (최대 60자)</p>
+        <textarea id="intro" name="intro" maxlength="60" rows="2" placeholder="예) 아침 계양산 산책 같이 하실 분 찾아요." aria-describedby="err-intro"></textarea>
+        <div class="counter"><span id="introCount">0</span>/60</div>
+        <p class="err" id="err-intro" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="kakao">카카오톡 오픈채팅 링크 <span class="req">필수</span></label>
+        <p class="hint">카카오톡에서 만든 <strong>오픈채팅방 링크</strong>를 붙여 넣어 주세요. (예: https://open.kakao.com/o/...)</p>
+        <input id="kakao" name="kakao" type="url" inputmode="url" autocomplete="off" placeholder="https://open.kakao.com/o/..." aria-describedby="err-kakao">
+        <p class="err" id="err-kakao" role="alert"></p>
+        <div class="mini-note"><span aria-hidden="true">🔒</span><span>이 링크는 ‘함께해요’를 수락한 분에게만 보여 줄 예정이에요. 전화번호·계좌번호가 들어간 링크는 만들지 마세요.</span></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-green btn-big">프로필 저장하기</button>
+        <button type="button" class="btn btn-ghost" id="deleteProfileBtn" hidden>등록한 프로필 삭제</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ 보낸 신청 / 알림 ============ -->
+  <section class="panel" id="panel-sent" role="tabpanel" aria-labelledby="tab-sent" hidden>
+    <div class="panel-head">
+      <h2>보낸 신청 / 알림</h2>
+      <p class="panel-sub">‘함께해요!’를 보낸 기록과 알림을 여기서 볼 수 있어요.</p>
+    </div>
+
+    <ol class="flow" aria-label="연결 순서">
+      <li><span class="flow-num">1</span><div><strong>함께해요! 보내기</strong><small>한 줄 인사와 함께 신청해요.</small></div></li>
+      <li><span class="flow-num">2</span><div><strong>상대가 수락</strong><small>서로 마음이 맞으면 수락해요.</small></div></li>
+      <li><span class="flow-num">3</span><div><strong>오픈채팅으로 연결</strong><small>카카오톡 오픈채팅에서 인사 나눠요.</small></div></li>
+    </ol>
+    <p class="flow-note">체험판에서는 실제로 상대에게 전달되지 않아요. 실제 서비스가 열리면 이 흐름대로 연결됩니다.</p>
+
+    <h3 class="sec-title">보낸 신청 <span class="count-chip" id="sentCount">0건</span></h3>
+    <ul class="card-list" id="sentList"></ul>
+    <div class="empty" id="emptySent">
+      <div class="empty-ic" aria-hidden="true"><svg class="ic"><use href="#i-userplus"/></svg></div>
+      <p><strong>아직 보낸 신청이 없어요.</strong></p>
+      <p class="muted">친구 찾기에서 마음이 맞는 분에게 ‘함께해요!’를 눌러 보세요.</p>
+      <button type="button" class="btn btn-outline" id="goFindFromEmpty">친구 찾아보기</button>
+    </div>
+
+    <h3 class="sec-title">알림</h3>
+    <ul class="notice-list" id="noticeList"></ul>
+  </section>
+
+  <!-- ============ 하단 안내 / 신뢰·안전 배너 ============ -->
+  <section class="banner banner-info" aria-label="체험판 안내">
+    <svg class="ic b-ic" aria-hidden="true"><use href="#i-info"/></svg>
+    <div>
+      <h3>체험판 안내</h3>
+      <p><strong>체험판 안내:</strong> 현재는 화면과 기능을 미리 체험하는 단계이며, 실제 회원 가입·실시간 연결은 다음 단계에서 열립니다.</p>
+    </div>
+  </section>
+
+  <section class="banner banner-safety" aria-label="신뢰와 안전 안내">
+    <svg class="ic b-ic" aria-hidden="true"><use href="#i-shield"/></svg>
+    <div>
+      <h3>건전한 취미 친목 · 돈 요구는 바로 신고</h3>
+      <p>이성 소개나 결혼 목적이 아닌 동네·취미 친구 모임이에요. 회비·투자·대출을 요구하면 돈을 보내지 말고 신고해 주세요.</p>
+      <button type="button" class="btn btn-outline btn-sm" id="openSafety">안전 수칙·신고 안내 보기</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p class="plan-preview">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-clock"/></svg>
+      <span>추후 무료 하루 1건 신청 · 월 패스 예정</span>
+      <button type="button" class="btn-link" id="openPlan">자세히</button>
+    </p>
+    <p class="foot-note">오늘친구 5060 · 체험판 · 입력한 내용은 이 브라우저에만 저장되며 서버로 보내지 않아요.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="modalRoot" class="modal-root" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button type="button" class="modal-x" data-modal-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- constants & data ---------- */
+var STORE_KEY = 'todayfriend5060_v1';
+var REGIONS = ['인천 부평','인천 계양','부천','서울 강서','경기'];
+var HOBBIES = ['등산','낚시','라이딩','파크골프','걷기','맛집','카페'];
+var HOBBY_EMOJI = {'등산':'⛰️','낚시':'🎣','라이딩':'🚲','파크골프':'⛳','걷기':'🚶','맛집':'🍽️','카페':'☕'};
+var AGES = ['50대 초반','50대 후반','60대 초반','60대 후반'];
+var PROFILES = [
+  {id:'ex1',  nick:'산바람',     age:'50대 후반', region:'인천 부평', hobbies:['등산','걷기'],   intro:'주말마다 계양산·원적산 걷고 커피 한 잔 해요.',            when:'주말 오전',        color:'g'},
+  {id:'ex2',  nick:'강태공',     age:'60대 초반', region:'인천 계양', hobbies:['낚시'],          intro:'아라뱃길·소래포구 주말 낚시 같이 가실 분 찾아요.',        when:'토요일 새벽·오전', color:'b'},
+  {id:'ex3',  nick:'바람자전거', age:'50대 후반', region:'부천',      hobbies:['라이딩'],        intro:'굴포천~아라뱃길 주 2회 라이딩해요. 초보도 환영해요.',      when:'화·목 아침',       color:'o'},
+  {id:'ex4',  nick:'파크골프왕', age:'60대 후반', region:'인천 부평', hobbies:['파크골프'],      intro:'부평 파크골프장에서 편하게 치실 분 찾아요.',              when:'월·수·금 오전',    color:'g'},
+  {id:'ex5',  nick:'들꽃산책',   age:'50대 초반', region:'서울 강서', hobbies:['걷기','카페'],   intro:'봉제산·우장산 산책하고 카페에서 수다 떨어요.',            when:'평일 오전',        color:'p'},
+  {id:'ex6',  nick:'맛집탐험대', age:'60대 초반', region:'부천',      hobbies:['맛집','걷기'],   intro:'부천 상동·중동 숨은 맛집 같이 다녀요.',                   when:'수·토 점심',       color:'o'},
+  {id:'ex7',  nick:'커피한잔',   age:'50대 후반', region:'인천 계양', hobbies:['카페','맛집'],   intro:'계양산 아래 조용한 카페에서 얘기 나눠요.',                when:'평일 오후',        color:'b'},
+  {id:'ex8',  nick:'서해바다',   age:'60대 초반', region:'경기',      hobbies:['낚시'],          intro:'시흥·오이도 갯바위 낚시 같이 가요. 안전하게 둘이서요.',   when:'일요일 오전',      color:'b'},
+  {id:'ex9',  nick:'아침등산',   age:'50대 초반', region:'인천 부평', hobbies:['등산'],          intro:'원적산·천마산 아침 등산 2시간, 천천히 올라가요.',         when:'화·목 아침',       color:'g'},
+  {id:'ex10', nick:'한강라이더', age:'60대 초반', region:'서울 강서', hobbies:['라이딩','걷기'], intro:'한강 자전거길 20~30km 편한 속도로 달려요.',              when:'주말 오전',        color:'o'}
+];
+var REPORT_REASONS = ['부적절한 말·사진이 있어요','돈(회비·투자·대출)을 요구해요','상업 광고·스팸이에요','이성 소개·만남을 요구해요','기타 불편한 점이 있어요'];
+
+/* ---------- helpers ---------- */
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function ic(name, cls){ return '<svg class="' + (cls || 'ic') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+function fmtTime(t){
+  var d = new Date(t);
+  if (isNaN(d.getTime())) return '';
+  var h = d.getHours(), ap = h < 12 ? '오전' : '오후', hh = h % 12 === 0 ? 12 : h % 12, mm = String(d.getMinutes()).padStart(2, '0');
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + ap + ' ' + hh + ':' + mm;
+}
+
+/* ---------- state ---------- */
+function baseState(){ return { profile:null, sent:[], notices:[], reports:[], font:'normal', welcome:false }; }
+function loadState(){
+  var base = baseState(), raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch(e){}
+  if (!raw) return base;
+  try {
+    var p = JSON.parse(raw) || {};
+    var s = Object.assign(base, p);
+    if (!Array.isArray(s.sent)) s.sent = [];
+    if (!Array.isArray(s.notices)) s.notices = [];
+    if (!Array.isArray(s.reports)) s.reports = [];
+    if (['normal','large','xlarge'].indexOf(s.font) < 0) s.font = 'normal';
+    if (s.profile && (typeof s.profile !== 'object' || !s.profile.nick)) s.profile = null;
+    return s;
+  } catch(e){ return base; }
+}
+var state = loadState();
+function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+function addNotice(text){
+  state.notices.unshift({ id: uid(), text: text, at: Date.now() });
+  if (state.notices.length > 12) state.notices.length = 12;
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null, toastHideTimer = null;
+function toast(msg){
+  var el = $('#toast');
+  if (!el) return;
+  clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+  el.textContent = msg; el.hidden = false;
+  void el.offsetWidth;
+  el.classList.add('show');
+  toastTimer = setTimeout(function(){
+    el.classList.remove('show');
+    toastHideTimer = setTimeout(function(){ if (!el.classList.contains('show')) el.hidden = true; }, 240);
+  }, 3000);
+}
+
+/* ---------- modal ---------- */
+var modalRoot = $('#modalRoot'), modalEl = $('#modalRoot .modal'), modalTitle = $('#modalTitle'), modalBody = $('#modalBody');
+var lastFocus = null, modalOnClose = null;
+
+function openModal(opts){
+  lastFocus = document.activeElement;
+  modalTitle.textContent = opts.title || '';
+  modalBody.innerHTML = opts.html || '';
+  modalOnClose = opts.onClose || null;
+  modalRoot.hidden = false;
+  document.body.classList.add('modal-open');
+  modalEl.scrollTop = 0;
+  if (typeof opts.onMount === 'function') opts.onMount(modalBody);
+  setTimeout(function(){ try { modalEl.focus({ preventScroll:true }); } catch(e){ modalEl.focus(); } }, 20);
+}
+function closeModal(){
+  if (modalRoot.hidden) return;
+  modalRoot.hidden = true;
+  modalBody.innerHTML = '';
+  document.body.classList.remove('modal-open');
+  var f = modalOnClose; modalOnClose = null;
+  if (f) { try { f(); } catch(e){} }
+  var lf = lastFocus; lastFocus = null;
+  if (lf && document.contains(lf) && typeof lf.focus === 'function') { try { lf.focus({ preventScroll:true }); } catch(e){} }
+}
+modalRoot.addEventListener('click', function(e){
+  if (e.target.closest('[data-modal-close]')) { closeModal(); }
+});
+document.addEventListener('keydown', function(e){
+  if (modalRoot.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key === 'Tab') {
+    var f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', modalEl).filter(function(el){
+      return !el.disabled && el.offsetParent !== null && el.type !== 'hidden';
+    });
+    if (!f.length) { e.preventDefault(); modalEl.focus(); return; }
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === modalEl)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+function openConfirm(o){
+  openModal({
+    title: o.title,
+    html: '<div class="confirm-body">' + (o.html || '') + '</div>' +
+      '<div class="modal-actions">' +
+      '<button type="button" class="btn btn-ghost" data-modal-close>' + esc(o.cancelText || '취소') + '</button>' +
+      '<button type="button" class="btn ' + (o.danger ? 'btn-danger' : 'btn-green') + '" id="confirmOk">' + esc(o.okText || '확인') + '</button>' +
+      '</div>',
+    onMount: function(body){
+      $('#confirmOk', body).addEventListener('click', function(){
+        closeModal();
+        if (typeof o.onOk === 'function') o.onOk();
+      });
+    }
+  });
+}
+
+/* ---------- tabs ---------- */
+var tabs = $$('.tab');
+function switchTab(name){
+  tabs.forEach(function(t){
+    var on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+  });
+  ['find','profile','sent'].forEach(function(n){
+    var p = $('#panel-' + n);
+    if (p) p.hidden = (n !== name);
+  });
+  window.scrollTo(0, 0);
+}
+tabs.forEach(function(t, i){
+  t.addEventListener('click', function(){ switchTab(t.dataset.tab); });
+  t.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      switchTab(next.dataset.tab);
+    }
+  });
+});
+
+/* ---------- font ---------- */
+function applyFont(){ document.documentElement.setAttribute('data-font', state.font); }
+
+/* ---------- filters + friend cards ---------- */
+var filterRegion = 'all', filterHobby = 'all';
+
+function renderFilterChips(){
+  var rc = $('#regionChips');
+  rc.innerHTML = ['all'].concat(REGIONS).map(function(r){
+    return '<button type="button" class="chip' + (filterRegion === r ? ' active' : '') + '" data-region="' + esc(r) + '" aria-pressed="' + (filterRegion === r) + '">' + (r === 'all' ? '전체' : esc(r)) + '</button>';
+  }).join('');
+  var hc = $('#hobbyChips');
+  hc.innerHTML = ['all'].concat(HOBBIES).map(function(h){
+    var label = h === 'all' ? '전체' : ((HOBBY_EMOJI[h] || '') + ' ' + esc(h));
+    return '<button type="button" class="chip' + (filterHobby === h ? ' active' : '') + '" data-hobby="' + esc(h) + '" aria-pressed="' + (filterHobby === h) + '">' + label + '</button>';
+  }).join('');
+}
+
+function avatarHTML(nick, color){
+  var ch = String(nick || '?').trim().charAt(0) || '?';
+  return '<div class="avatar av-' + (color || 'g') + '" aria-hidden="true">' + esc(ch) + '</div>';
+}
+
+function renderFriends(){
+  var list = $('#friendList');
+  var q = PROFILES.filter(function(p){
+    return (filterRegion === 'all' || p.region === filterRegion) && (filterHobby === 'all' || p.hobbies.indexOf(filterHobby) >= 0);
+  });
+  var sentIds = {};
+  state.sent.forEach(function(s){ sentIds[s.profileId] = true; });
+
+  list.innerHTML = q.map(function(p){
+    var sent = !!sentIds[p.id];
+    var sendBtn = '<button type="button" class="btn ' + (sent ? 'btn-sent' : 'btn-coral') + ' btn-send" data-id="' + p.id + '" aria-label="' + esc(p.nick) + '님에게 ' + (sent ? '보낸 신청 확인' : '함께해요 보내기') + '">' +
+      (sent ? ic('check') + '신청 보냄' : ic('userplus') + '함께해요!') + '</button>';
+    return '<li class="card friend-card" data-id="' + p.id + '">' +
+      '<div class="card-top">' + avatarHTML(p.nick, p.color) +
+        '<div class="who">' +
+          '<div class="name-row"><strong class="nick">' + esc(p.nick) + '</strong><span class="age">' + esc(p.age) + '</span></div>' +
+          '<div class="region">' + ic('pin','ic ic-sm') + esc(p.region) + '</div>' +
+        '</div>' +
+        '<span class="badge-sample">예시</span>' +
+      '</div>' +
+      '<p class="intro">“' + esc(p.intro) + '”</p>' +
+      '<div class="tags">' + p.hobbies.map(function(h){ return '<span class="tag">' + (HOBBY_EMOJI[h] || '') + ' ' + esc(h) + '</span>'; }).join('') + '</div>' +
+      '<div class="when">' + ic('clock','ic ic-sm') + '<span>활동 시간: <strong>' + esc(p.when) + '</strong></span></div>' +
+      '<div class="card-actions">' + sendBtn +
+        '<button type="button" class="btn-link report-btn" data-id="' + p.id + '" aria-label="' + esc(p.nick) + '님 신고하기">' + ic('flag','ic ic-sm') + '신고</button>' +
+      '</div>' +
+    '</li>';
+  }).join('');
+
+  var active = filterRegion !== 'all' || filterHobby !== 'all';
+  var summary = '예시 프로필 ' + q.length + '명';
+  if (active) summary += ' · ' + (filterRegion === 'all' ? '지역 전체' : filterRegion) + ' · ' + (filterHobby === 'all' ? '취미 전체' : filterHobby);
+  $('#resultSummary').textContent = summary;
+  $('#resetFilters').hidden = !active;
+  $('#emptyFriends').hidden = q.length !== 0;
+  list.hidden = q.length === 0;
+}
+
+$('#regionChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  filterRegion = b.dataset.region;
+  renderFilterChips(); renderFriends();
+});
+$('#hobbyChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  filterHobby = b.dataset.hobby;
+  renderFilterChips(); renderFriends();
+});
+function resetFilters(){ filterRegion = 'all'; filterHobby = 'all'; renderFilterChips(); renderFriends(); }
+$('#resetFilters').addEventListener('click', resetFilters);
+$('#emptyReset').addEventListener('click', resetFilters);
+
+$('#friendList').addEventListener('click', function(e){
+  var send = e.target.closest('.btn-send');
+  if (send) {
+    var id = send.dataset.id;
+    var p = PROFILES.filter(function(x){ return x.id === id; })[0];
+    if (!p) return;
+    var isSent = state.sent.some(function(s){ return s.profileId === id; });
+    if (isSent) { switchTab('sent'); toast('이미 보낸 신청이에요. [보낸 신청]에서 확인할 수 있어요.'); }
+    else openSendModal(p);
+    return;
+  }
+  var rep = e.target.closest('.report-btn');
+  if (rep) {
+    var p2 = PROFILES.filter(function(x){ return x.id === rep.dataset.id; })[0];
+    if (p2) openReportModal(p2);
+  }
+});
+
+/* ---------- my card ---------- */
+function renderMyCard(){
+  var slot = $('#myCardSlot');
+  var p = state.profile;
+  if (!p) { slot.hidden = true; slot.innerHTML = ''; return; }
+  slot.hidden = false;
+  slot.innerHTML = '<div class="card my-card" id="myCard">' +
+    '<div class="card-top">' + avatarHTML(p.nick, 'g') +
+      '<div class="who">' +
+        '<div class="name-row"><strong class="nick">' + esc(p.nick) + '</strong><span class="age">' + esc(p.age) + '</span></div>' +
+        '<div class="region">' + ic('pin','ic ic-sm') + esc(p.region) + '</div>' +
+      '</div>' +
+      '<span class="badge-me">내 프로필</span>' +
+    '</div>' +
+    '<p class="intro">' + (p.intro ? '“' + esc(p.intro) + '”' : '<span class="muted">한 줄 소개를 아직 안 적었어요.</span>') + '</p>' +
+    '<div class="tags">' + (p.hobbies || []).map(function(h){ return '<span class="tag">' + (HOBBY_EMOJI[h] || '') + ' ' + esc(h) + '</span>'; }).join('') + '</div>' +
+    '<div class="my-foot">' +
+      '<span class="my-note">' + ic('check','ic ic-sm') + '친구 찾기 맨 위에 이렇게 보여요</span>' +
+      '<button type="button" class="btn btn-outline btn-sm" id="editProfileBtn">프로필 수정</button>' +
+    '</div>' +
+  '</div>';
+  $('#editProfileBtn').addEventListener('click', function(){
+    switchTab('profile');
+    setTimeout(function(){ var n = $('#nick'); if (n) n.focus(); }, 60);
+  });
+}
+
+/* ---------- profile form ---------- */
+var form = $('#profileForm');
+var myHobbies = [];
+
+function renderMyHobbyChips(){
+  $('#myHobbyChips').innerHTML = HOBBIES.map(function(h){
+    var on = myHobbies.indexOf(h) >= 0;
+    return '<button type="button" class="chip chip-toggle' + (on ? ' active' : '') + '" data-hobby="' + h + '" aria-pressed="' + on + '">' + (HOBBY_EMOJI[h] || '') + ' ' + esc(h) + '</button>';
+  }).join('');
+  $('#hobbyCount').textContent = String(myHobbies.length);
+}
+
+$('#myHobbyChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  var h = b.dataset.hobby;
+  var idx = myHobbies.indexOf(h);
+  if (idx >= 0) myHobbies.splice(idx, 1);
+  else {
+    if (myHobbies.length >= 3) { fieldError('hobbies', '관심 취미는 3개까지 고를 수 있어요.'); return; }
+    myHobbies.push(h);
+  }
+  clearFieldError('hobbies', $('#myHobbyChips'));
+  renderMyHobbyChips();
+});
+
+function fieldError(key, msg){
+  var el = $('#err-' + key);
+  if (el) el.textContent = msg;
+  var input = $('#err-' + key) && document.querySelector('[name="' + key + '"], #' + key);
+}
+function clearFieldError(key, fieldEl){
+  var el = $('#err-' + key);
+  if (el) el.textContent = '';
+  var f = fieldEl || document.getElementById(key);
+  if (f && f.classList) f.classList.remove('invalid');
+  $$('#' + key + ', [name="' + key + '"]').forEach(function(x){ x.classList.remove('invalid'); x.removeAttribute('aria-invalid'); });
+}
+function clearErrors(){
+  $$('.err').forEach(function(e){ e.textContent = ''; });
+  $$('.invalid').forEach(function(e){ e.classList.remove('invalid'); e.removeAttribute('aria-invalid'); });
+}
+function setInvalid(el){ if (!el) return; el.classList.add('invalid'); el.setAttribute('aria-invalid', 'true'); }
+
+function fillForm(){
+  var p = state.profile || {};
+  $('#nick').value = p.nick || '';
+  $('#region').value = REGIONS.indexOf(p.region) >= 0 ? p.region : '';
+  $('#intro').value = p.intro || '';
+  $('#kakao').value = p.kakao || '';
+  myHobbies = Array.isArray(p.hobbies) ? p.hobbies.filter(function(h){ return HOBBIES.indexOf(h) >= 0; }) : [];
+  $$('input[name="age"]').forEach(function(r){ r.checked = (r.value === (p.age || '')); });
+  renderMyHobbyChips();
+  $('#introCount').textContent = String(($('#intro').value || '').length);
+  $('#deleteProfileBtn').hidden = !state.profile;
+  var st = $('#profileState');
+  if (state.profile) {
+    st.hidden = false;
+    st.innerHTML = ic('check') + '<span><strong>프로필이 등록되어 있어요.</strong> 고쳐서 다시 저장할 수 있어요.</span>';
+  } else { st.hidden = true; st.innerHTML = ''; }
+  clearErrors();
+}
+
+$('#nick').addEventListener('input', function(){ clearFieldError('nick'); });
+$('#region').addEventListener('change', function(){ clearFieldError('region'); });
+$('#kakao').addEventListener('input', function(){ clearFieldError('kakao'); });
+$('#intro').addEventListener('input', function(){
+  $('#introCount').textContent = String($('#intro').value.length);
+  clearFieldError('intro');
+});
+$$('input[name="age"]').forEach(function(r){ r.addEventListener('change', function(){ clearFieldError('age'); }); });
+
+function validateForm(){
+  clearErrors();
+  var ok = true, first = null, errKey = null;
+
+  var nickInput = $('#nick');
+  var nick = nickInput.value.trim().replace(/\s+/g, ' ');
+  if (!nick) { fieldError('nick', '닉네임을 적어 주세요.'); ok = false; first = first || nickInput; errKey = errKey || 'nick'; setInvalid(nickInput); }
+  else if (nick.length < 2) { fieldError('nick', '닉네임은 2자 이상으로 적어 주세요.'); ok = false; first = first || nickInput; errKey = errKey || 'nick'; setInvalid(nickInput); }
+
+  var ageEl = $('input[name="age"]:checked');
+  if (!ageEl) { fieldError('age', '출생연대를 하나 골라 주세요.'); ok = false; errKey = errKey || 'age'; }
+
+  var regionEl = $('#region');
+  if (REGIONS.indexOf(regionEl.value) < 0) { fieldError('region', '지역을 골라 주세요.'); ok = false; first = first || regionEl; errKey = errKey || 'region'; setInvalid(regionEl); }
+
+  if (myHobbies.length < 1) { fieldError('hobbies', '관심 취미를 1개 이상 골라 주세요.'); ok = false; errKey = errKey || 'hobbies'; }
+
+  var kakaoEl = $('#kakao');
+  var kakao = kakaoEl.value.trim();
+  if (kakao && !/^https?:\/\//i.test(kakao)) kakao = 'https://' + kakao.replace(/^\/+/, '');
+  kakao = kakao.replace(/^http:\/\//i, 'https://');
+  if (!kakao) { fieldError('kakao', '카카오톡 오픈채팅 링크를 넣어 주세요.'); ok = false; first = first || kakaoEl; errKey = errKey || 'kakao'; setInvalid(kakaoEl); }
+  else if (!/^https:\/\/open\.kakao\.com\//i.test(kakao)) { fieldError('kakao', '카카오톡 오픈채팅 링크(https://open.kakao.com/o/…)를 붙여 넣어 주세요.'); ok = false; first = first || kakaoEl; errKey = errKey || 'kakao'; setInvalid(kakaoEl); }
+
+  var intro = $('#intro').value.trim().slice(0, 60);
+
+  if (!ok) {
+    if (first) { try { first.focus(); } catch(e){} }
+    if (errKey) { var e = $('#err-' + errKey); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else { var e2 = $('.err'); if (e2 && e2.scrollIntoView) e2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return null;
+  }
+  return { nick: nick, age: ageEl.value, region: regionEl.value, hobbies: myHobbies.slice(), intro: intro, kakao: kakao };
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var data = validateForm();
+  if (!data) return;
+  var isEdit = !!state.profile;
+  state.profile = { nick: data.nick, age: data.age, region: data.region, hobbies: data.hobbies, intro: data.intro, kakao: data.kakao, updatedAt: Date.now() };
+  addNotice(isEdit ? '내 프로필을 수정했어요.' : '내 프로필을 등록했어요. 친구 찾기 맨 위에서 내 카드를 확인해 보세요.');
+  saveState();
+  renderAll(); fillForm();
+  openSavedModal(isEdit);
+});
+
+function openSavedModal(isEdit){
+  var p = state.profile;
+  openModal({
+    title: isEdit ? '프로필을 수정했어요' : '프로필을 저장했어요',
+    html: '<div class="saved-box">' +
+      '<div class="saved-ic" aria-hidden="true">' + ic('check') + '</div>' +
+      '<p class="saved-msg"><strong>' + esc(p.nick) + '</strong> 님의 프로필이 <strong>친구 찾기</strong> 맨 위에 보여요.</p>' +
+      '<div class="saved-summary">' +
+        '<div class="saved-row"><span class="saved-k">출생연대</span><span>' + esc(p.age) + '</span></div>' +
+        '<div class="saved-row"><span class="saved-k">지역</span><span>' + esc(p.region) + '</span></div>' +
+        '<div class="saved-row"><span class="saved-k">관심 취미</span><span>' + p.hobbies.map(esc).join(', ') + '</span></div>' +
+        '<div class="saved-row"><span class="saved-k">오픈채팅</span><span>등록됨 (수락한 분에게만 공개)</span></div>' +
+      '</div>' +
+      '<p class="mini-note">' + ic('info','ic ic-sm') + '<span>입력한 내용은 이 브라우저에만 저장돼요. 체험판이라 다른 사람에게는 실제로 보이지 않아요.</span></p>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn btn-ghost" data-modal-close>계속 수정하기</button>' +
+      '<button type="button" class="btn btn-green" id="goFindAfterSave">친구 찾기에서 보기</button>' +
+    '</div>',
+    onMount: function(body){
+      $('#goFindAfterSave', body).addEventListener('click', function(){
+        closeModal();
+        switchTab('find');
+        setTimeout(function(){
+          var el = $('#myCard');
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, 80);
+      });
+    }
+  });
+}
+
+$('#deleteProfileBtn').addEventListener('click', function(){
+  openConfirm({
+    title: '등록한 프로필을 삭제할까요?', okText: '프로필 삭제', danger: true,
+    html: '<p>저장한 닉네임·소개·카카오톡 오픈채팅 링크가 이 브라우저에서 지워져요. 보낸 신청 기록은 그대로 남아요.</p>',
+    onOk: function(){
+      state.profile = null;
+      addNotice('내 프로필을 삭제했어요.');
+      saveState(); renderAll(); fillForm();
+      toast('프로필을 삭제했어요.');
+    }
+  });
+});
+
+/* ---------- send "함께해요" modal ---------- */
+function openSendModal(p){
+  var presets = [
+    '안녕하세요! 같이 ' + p.hobbies[0] + ' 함께해요 :)',
+    '주말에 편하게 함께해요! 잘 부탁드려요.',
+    '초보인데 천천히 같이 해 주세요 :)'
+  ];
+  openModal({
+    title: p.nick + '님에게 함께해요',
+    html: '<p class="m-lead"><strong>' + esc(p.nick) + '</strong> 님<span class="m-meta">' + esc(p.age) + ' · ' + esc(p.region) + ' · ' + p.hobbies.map(esc).join(', ') + '</span></p>' +
+      '<fieldset class="m-fieldset">' +
+        '<legend>한 줄 인사 고르기</legend>' +
+        '<div class="greet-list">' +
+          presets.map(function(g, i){
+            return '<button type="button" class="greet-opt' + (i === 0 ? ' active' : '') + '" data-msg="' + esc(g) + '" aria-pressed="' + (i === 0) + '">' + esc(g) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<label for="greetCustom" class="m-label">인사 메시지 <span class="opt">(직접 고쳐도 돼요)</span></label>' +
+        '<textarea id="greetCustom" rows="2" maxlength="80" placeholder="한 줄 인사를 적어 주세요">' + esc(presets[0]) + '</textarea>' +
+        '<div class="counter"><span id="greetCount">0</span>/80</div>' +
+        '<p class="err" id="err-greet" role="alert"></p>' +
+      '</fieldset>' +
+      '<p class="mini-note">' + ic('info','ic ic-sm') + '<span>체험판이라 실제로 상대에게 전달되지는 않아요. 실제 서비스에서는 상대가 수락하면 카카오톡 오픈채팅으로 이어집니다.</span></p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-ghost" data-modal-close>취소</button>' +
+        '<button type="button" class="btn btn-coral" id="sendConfirm">' + ic('userplus') + '함께해요 보내기</button>' +
+      '</div>',
+    onMount: function(body){
+      var ta = $('#greetCustom', body), cnt = $('#greetCount', body), err = $('#err-greet', body);
+      var opts = $$('.greet-opt', body);
+      function sync(){
+        cnt.textContent = String(ta.value.length);
+        opts.forEach(function(o){
+          var on = o.dataset.msg === ta.value;
+          o.classList.toggle('active', on);
+          o.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      sync();
+      opts.forEach(function(o){
+        o.addEventListener('click', function(){ ta.value = o.dataset.msg; err.textContent = ''; sync(); try { ta.focus(); } catch(e){} });
+      });
+      ta.addEventListener('input', function(){ err.textContent = ''; sync(); });
+      $('#sendConfirm', body).addEventListener('click', function(){
+        var msg = ta.value.trim().slice(0, 80);
+        if (!msg) { err.textContent = '한 줄 인사를 적거나 골라 주세요.'; ta.focus(); return; }
+        state.sent.push({ id: uid(), profileId: p.id, nick: p.nick, age: p.age, region: p.region, hobbies: p.hobbies.slice(), color: p.color, msg: msg, at: Date.now() });
+        addNotice(p.nick + '님에게 ‘함께해요!’를 보냈어요. (체험판이라 실제 전송은 되지 않아요.)');
+        saveState();
+        closeModal();
+        renderAll();
+        toast(p.nick + '님에게 ‘함께해요!’를 보냈어요.');
+      });
+    }
+  });
+}
+
+/* ---------- sent list ---------- */
+function renderSent(){
+  var list = $('#sentList'), empty = $('#emptySent');
+  var n = state.sent.length;
+  $('#sentCount').textContent = n + '건';
+  var badge = $('#sentBadge');
+  badge.hidden = n === 0;
+  badge.textContent = String(n);
+  $('#tab-sent').setAttribute('aria-label', '보낸 신청 ' + n + '건');
+  if (!n) { list.hidden = true; list.innerHTML = ''; empty.hidden = false; return; }
+  empty.hidden = true; list.hidden = false;
+  list.innerHTML = state.sent.slice().sort(function(a, b){ return b.at - a.at; }).map(function(s){
+    return '<li class="card sent-card">' +
+      '<div class="card-top">' + avatarHTML(s.nick, s.color || 'g') +
+        '<div class="who">' +
+          '<div class="name-row"><strong class="nick">' + esc(s.nick) + '</strong><span class="age">' + esc(s.age) + '</span></div>' +
+          '<div class="region">' + ic('pin','ic ic-sm') + esc(s.region) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="sent-msg">' + ic('chat','ic ic-sm') + '<span>“' + esc(s.msg) + '”</span></p>' +
+      '<span class="muted">' + esc(fmtTime(s.at)) + ' 보냄</span>' +
+      '<div class="sent-foot">' +
+        '<span class="status-pill">' + ic('clock','ic ic-sm') + '답장 기다리는 중</span>' +
+        '<button type="button" class="btn btn-ghost btn-sm cancel-sent" data-id="' + s.id + '">신청 취소</button>' +
+      '</div>' +
+    '</li>';
+  }).join('');
+}
+
+$('#sentList').addEventListener('click', function(e){
+  var b = e.target.closest('.cancel-sent'); if (!b) return;
+  var id = b.dataset.id;
+  var s = state.sent.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  openConfirm({
+    title: '신청을 취소할까요?', okText: '신청 취소', danger: true,
+    html: '<p><strong>' + esc(s.nick) + '</strong> 님에게 보낸 ‘함께해요!’를 취소해요. 나중에 다시 보낼 수 있어요.</p>',
+    onOk: function(){
+      state.sent = state.sent.filter(function(x){ return x.id !== id; });
+      addNotice(s.nick + '님에게 보낸 신청을 취소했어요.');
+      saveState(); renderAll();
+      toast('신청을 취소했어요.');
+    }
+  });
+});
+$('#goFindFromEmpty').addEventListener('click', function(){ switchTab('find'); });
+
+/* ---------- notices ---------- */
+function renderNotices(){
+  var ul = $('#noticeList');
+  ul.innerHTML = state.notices.map(function(n){
+    return '<li class="notice-item"><span class="n-dot" aria-hidden="true"></span>' +
+      '<div class="n-body"><p>' + esc(n.text) + '</p><time class="n-time">' + esc(fmtTime(n.at)) + '</time></div></li>';
+  }).join('');
+}
+
+/* ---------- report modal ---------- */
+function openReportModal(p){
+  openModal({
+    title: p.nick + '님 신고하기',
+    html: '<p class="m-lead">신고 내용은 운영자가 확인해요. 체험판에서는 기록만 남고 실제 조치는 이뤄지지 않아요.</p>' +
+      '<fieldset class="m-fieldset">' +
+        '<legend>신고 이유를 골라 주세요</legend>' +
+        '<div class="radio-list" role="radiogroup" aria-label="신고 이유">' +
+          REPORT_REASONS.map(function(r){
+            return '<label class="radio-opt"><input type="radio" name="reportReason" value="' + esc(r) + '"><span class="radio-pill">' + esc(r) + '</span></label>';
+          }).join('') +
+        '</div>' +
+        '<p class="err" id="err-report" role="alert"></p>' +
+      '</fieldset>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-ghost" data-modal-close>취소</button>' +
+        '<button type="button" class="btn btn-danger" id="reportSubmit">신고 접수</button>' +
+      '</div>',
+    onMount: function(body){
+      $$('input[name="reportReason"]', body).forEach(function(r){ r.addEventListener('change', function(){ $('#err-report', body).textContent = ''; }); });
+      $('#reportSubmit', body).addEventListener('click', function(){
+        var sel = $('input[name="reportReason"]:checked', body);
+        if (!sel) { $('#err-report', body).textContent = '신고 이유를 하나 골라 주세요.'; return; }
+        state.reports.push({ id: uid(), target: p.id, nick: p.nick, reason: sel.value, at: Date.now() });
+        addNotice(p.nick + '님을 신고 접수했어요. 운영자가 확인할 예정이에요. (체험판)');
+        saveState(); closeModal(); renderAll();
+        toast('신고가 접수되었어요. 확인 후 조치할게요.');
+      });
+    }
+  });
+}
+
+/* ---------- safety modal ---------- */
+function openSafetyModal(){
+  openModal({
+    title: '안전 수칙·신고 안내',
+    html: '<div class="m-block">' +
+        '<h3>오늘친구 5060은 이런 곳이에요</h3>' +
+        '<p>이성 소개·결혼 상담이 아닌, 동네에서 건강하게 취미를 함께하는 친구를 만드는 곳이에요. 서로 존중하고 편하게 인사 나눠요.</p>' +
+      '</div>' +
+      '<div class="m-block">' +
+        '<h3>꼭 지켜 주세요</h3>' +
+        '<ul class="m-list">' +
+          '<li>처음 만날 때는 사람이 많은 <strong>밝은 공공장소</strong>에서 만나요.</li>' +
+          '<li>주민등록번호·계좌번호·집 주소·전화번호는 알려 주지 마세요.</li>' +
+          '<li>모임 핑계로 <strong>회비·투자·대출·보증</strong>을 요구하면 사기예요. 절대 돈을 보내지 말고 신고하세요.</li>' +
+          '<li>불편한 말이나 사진을 받으면 대화를 멈추고 신고해 주세요.</li>' +
+          '<li>다른 사람의 사진·연락처를 허락 없이 옮기지 마세요.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="m-block">' +
+        '<h3>신고 방법</h3>' +
+        '<p>친구 카드의 <strong>신고</strong> 버튼을 누르면 이유를 골라 접수할 수 있어요. 운영자가 확인한 뒤 이용 제한·퇴장 조치를 해요.</p>' +
+        '<p>금전 피해가 의심되면 <strong>경찰 112</strong> 또는 <strong>사이버수사대 182</strong>에 바로 신고해 주세요. (체험판에서는 신고가 기록만 남아요.)</p>' +
+      '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-green" data-modal-close>확인했어요</button></div>'
+  });
+}
+
+/* ---------- settings / guide modal ---------- */
+function openSettingsModal(){
+  var fonts = [['normal','보통'],['large','크게'],['xlarge','아주 크게']];
+  openModal({
+    title: '안내 및 설정',
+    html: '<div class="m-block">' +
+        '<h3>글씨 크기</h3>' +
+        '<div class="seg" role="group" aria-label="글씨 크기 선택">' +
+          fonts.map(function(f){
+            var on = state.font === f[0];
+            return '<button type="button" class="seg-btn' + (on ? ' on' : '') + '" data-font="' + f[0] + '" aria-pressed="' + on + '">' + f[1] + '</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="hint">선택한 글씨 크기는 이 기기에 저장돼요.</p>' +
+      '</div>' +
+      '<div class="m-block plan-box">' +
+        '<h3>추후 유료화 미리보기 (2단계)</h3>' +
+        '<ul class="m-list">' +
+          '<li><strong>지금 1단계 체험판</strong>은 모두 무료예요.</li>' +
+          '<li><strong>2단계 예정</strong>: 무료 회원은 하루 1건 신청 · 월 패스는 횟수 제한 없이 신청 (가격 미정)</li>' +
+        '</ul>' +
+        '<p class="hint">사람이 모인 뒤에 열 예정이며, 지금은 결제 기능이 전혀 없어요.</p>' +
+      '</div>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-outline" id="settingsSafety">안전 수칙·신고 안내</button>' +
+        '<button type="button" class="btn btn-green" data-modal-close>확인</button>' +
+      '</div>',
+    onMount: function(body){
+      $$('.seg-btn', body).forEach(function(b){
+        b.addEventListener('click', function(){
+          state.font = b.dataset.font;
+          applyFont(); saveState();
+          $$('.seg-btn', body).forEach(function(x){
+            var on = x.dataset.font === state.font;
+            x.classList.toggle('on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          toast('글씨 크기를 ‘' + b.textContent + '’로 바꿨어요.');
+        });
+      });
+      $('#settingsSafety', body).addEventListener('click', function(){
+        closeModal();
+        openSafetyModal();
+      });
+    }
+  });
+}
+
+$('#openSettings').addEventListener('click', openSettingsModal);
+$('#openSafety').addEventListener('click', openSafetyModal);
+$('#openPlan').addEventListener('click', openSettingsModal);
+
+/* ---------- render all & init ---------- */
+function renderAll(){
+  renderFilterChips();
+  renderFriends();
+  renderMyCard();
+  renderSent();
+  renderNotices();
+}
+
+function init(){
+  applyFont();
+  if (!state.welcome) {
+    state.welcome = true;
+    addNotice('오늘친구 5060 체험판에 오신 걸 환영해요! 지금은 화면과 기능을 미리 체험하는 단계예요.');
+    saveState();
+  }
+  renderAll();
+  fillForm();
+}
+init();
+
+})();
+</script>
+</body>
+</html>

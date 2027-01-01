@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spaceid-interior.github.io/today-friend-5060/sitemap.xml
