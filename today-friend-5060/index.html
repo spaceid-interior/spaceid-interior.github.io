@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tag{background:var(--green-soft); color:var(--green); font-weight:800; font-size:.9rem; padding:.2rem .6rem; border-radius:999px; border:1.5px solid var(--green-line)}
 .when{display:flex; align-items:center; gap:.3rem; font-size:.92rem; color:var(--ink2)}
 .when strong{color:var(--ink)}
-.card-actions{display:flex; align-items:center; gap:.3rem; margin-top:.15rem}
+.card-actions{display:flex; align-items:center; gap:.3rem; margin-top:.15rem; flex-wrap:wrap}
 .card-actions .btn-send{flex:1 1 auto}
 
 /* buttons */
@@ -279,6 +279,8 @@ input.invalid,select.invalid,textarea.invalid{border-color:var(--red); backgroun
 .req-actions{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.1rem}
 .req-actions .btn{flex:1 1 7em}
 .link-row{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.1rem}
+.link-empty{flex:1 1 100%; display:flex; gap:.4rem; align-items:flex-start; background:var(--soft); border-radius:12px; padding:.55rem .7rem; font-size:.9rem; line-height:1.5; color:var(--ink2)}
+.link-empty .ic{flex:0 0 auto; margin-top:.18rem}
 @media (max-width:390px){ .brand-text p{font-size:.84rem} .brand-text h1{font-size:1.32rem} .logo{width:2.6rem; height:2.6rem} }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important} }
 </style>
@@ -455,11 +457,11 @@ input.invalid,select.invalid,textarea.invalid{border-color:var(--red); backgroun
       </div>
 
       <div class="field">
-        <label for="kakao">카카오톡 오픈채팅 링크 <span class="req">필수</span></label>
-        <p class="hint">카카오톡에서 만든 <strong>오픈채팅방 링크</strong>를 붙여 넣어 주세요. (예: https://open.kakao.com/o/...)</p>
+        <label for="kakao">카카오톡 오픈채팅 링크 <span class="req optional">선택</span></label>
+        <p class="hint">카카오톡에서 만든 <strong>오픈채팅방 링크</strong>를 붙여 넣어 주세요. (예: https://open.kakao.com/o/...) 비워 두고 먼저 저장해도 돼요.</p>
         <input id="kakao" name="kakao" type="url" inputmode="url" autocomplete="off" placeholder="https://open.kakao.com/o/..." aria-describedby="err-kakao">
         <p class="err" id="err-kakao" role="alert"></p>
-        <div class="mini-note"><span aria-hidden="true">🔒</span><span>이 링크는 ‘함께해요’를 수락한 분에게만 보여 줄 예정이에요. 전화번호·계좌번호가 들어간 링크는 만들지 마세요.</span></div>
+        <div class="mini-note"><span aria-hidden="true">🔒</span><span>이 링크는 ‘함께해요’를 수락한 분에게만 보여 줘요. 나중에 추가해도 돼요. 전화번호·계좌번호가 들어간 링크는 만들지 마세요.</span></div>
       </div>
 
       <div class="form-actions">
@@ -785,6 +787,10 @@ function incomingPending(fromId){
 function isFilterMatch(p){
   return (filterRegion === 'all' || p.region === filterRegion) && (filterHobby === 'all' || p.hobbies.indexOf(filterHobby) >= 0);
 }
+var NO_KAKAO_MSG = '상대방이 아직 오픈채팅 링크를 등록하지 않았어요. 프로필에 등록되면 바로 열려요.';
+function noKakaoHTML(){
+  return '<div class="link-empty">' + ic('info','ic ic-sm') + '<span>' + NO_KAKAO_MSG + '</span></div>';
+}
 function memberSendHTML(p){
   var me = authUser ? authUser.id : null;
   var out = myOutgoing(p.id);
@@ -795,7 +801,7 @@ function memberSendHTML(p){
   if (acc) {
     var link = remoteContacts[p.id];
     if (link) return '<a class="btn btn-green btn-send-chat" href="' + esc(link) + '" target="_blank" rel="noopener">' + ic('chat') + '카카오톡 오픈채팅</a>';
-    return '<button type="button" class="btn btn-sent btn-answer" data-id="' + p.id + '">' + ic('check') + '연결됨</button>';
+    return noKakaoHTML();
   }
   if (out && out.status === 'pending') return '<button type="button" class="btn btn-sent btn-send" data-id="' + p.id + '" aria-label="' + esc(p.nick) + '님에게 보낸 신청 확인">' + ic('check') + '신청 보냄</button>';
   if (out && out.status === 'declined') return '<button type="button" class="btn btn-coral btn-send" data-id="' + p.id + '" aria-label="' + esc(p.nick) + '님에게 다시 신청">' + ic('userplus') + '다시 신청</button>';
@@ -1039,12 +1045,14 @@ function validateForm(){
 
   if (myHobbies.length < 1) { fieldError('hobbies', '관심 취미를 1개 이상 골라 주세요.'); ok = false; errKey = errKey || 'hobbies'; }
 
+  // 카카오톡 오픈채팅 링크는 선택 항목 — 비워 두면 통과, 적었다면 open.kakao.com 형식만 허용
   var kakaoEl = $('#kakao');
   var kakao = kakaoEl.value.trim();
-  if (kakao && !/^https?:\/\//i.test(kakao)) kakao = 'https://' + kakao.replace(/^\/+/, '');
-  kakao = kakao.replace(/^http:\/\//i, 'https://');
-  if (!kakao) { fieldError('kakao', '카카오톡 오픈채팅 링크를 넣어 주세요.'); ok = false; first = first || kakaoEl; errKey = errKey || 'kakao'; setInvalid(kakaoEl); }
-  else if (!/^https:\/\/open\.kakao\.com\//i.test(kakao)) { fieldError('kakao', '카카오톡 오픈채팅 링크(https://open.kakao.com/o/…)를 붙여 넣어 주세요.'); ok = false; first = first || kakaoEl; errKey = errKey || 'kakao'; setInvalid(kakaoEl); }
+  if (kakao) {
+    if (!/^https?:\/\//i.test(kakao)) kakao = 'https://' + kakao.replace(/^\/+/, '');
+    kakao = kakao.replace(/^http:\/\//i, 'https://');
+    if (!/^https:\/\/open\.kakao\.com\//i.test(kakao)) { fieldError('kakao', '카카오톡 오픈채팅 링크(https://open.kakao.com/o/…)를 붙여 넣어 주세요.'); ok = false; first = first || kakaoEl; errKey = errKey || 'kakao'; setInvalid(kakaoEl); }
+  }
 
   var intro = $('#intro').value.trim().slice(0, 60);
 
@@ -1079,10 +1087,12 @@ form.addEventListener('submit', function(e){
 function saveProfileToDb(data){
   if (!sb || !authUser) { toast('지금은 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.'); return Promise.resolve(false); }
   var payload = { id: authUser.id, nickname: data.nick, age_group: data.age, region: data.region, hobbies: data.hobbies, bio: data.intro ? data.intro : null };
-  var contact = { user_id: authUser.id, kakao_link: data.kakao };
+  // 오픈채팅 링크는 선택: 비었으면 profile_contacts row를 만들지 않고 기존 row도 지운다(빈 문자열은 DB CHECK 위반).
   return sb.from('profiles').upsert(payload, { onConflict: 'id' }).then(function(r1){
     if (r1.error) throw r1.error;
-    return sb.from('profile_contacts').upsert(contact, { onConflict: 'user_id' });
+    return data.kakao
+      ? sb.from('profile_contacts').upsert({ user_id: authUser.id, kakao_link: data.kakao }, { onConflict: 'user_id' })
+      : sb.from('profile_contacts').delete().eq('user_id', authUser.id);
   }).then(function(r2){
     if (r2.error) throw r2.error;
     return loadRemote();
@@ -1104,7 +1114,7 @@ function openSavedModal(isEdit){
         '<div class="saved-row"><span class="saved-k">출생연대</span><span>' + esc(p.age) + '</span></div>' +
         '<div class="saved-row"><span class="saved-k">지역</span><span>' + esc(p.region) + '</span></div>' +
         '<div class="saved-row"><span class="saved-k">관심 취미</span><span>' + p.hobbies.map(esc).join(', ') + '</span></div>' +
-        '<div class="saved-row"><span class="saved-k">오픈채팅</span><span>등록됨 (수락한 분에게만 공개)</span></div>' +
+        '<div class="saved-row"><span class="saved-k">오픈채팅</span><span>' + (myKakao ? '등록됨 (수락한 분에게만 공개)' : '아직 없음 · 나중에 추가할 수 있어요') + '</span></div>' +
       '</div>' +
       '<p class="mini-note">' + ic('info','ic ic-sm') + '<span>서버(Supabase)에 저장됐어요. 다른 기기에서 같은 이메일로 로그인해도 그대로 보여요.</span></p>' +
     '</div>' +
@@ -1185,7 +1195,7 @@ function openSendModal(p){
     '초보인데 천천히 같이 해 주세요 :)'
   ];
   var note = isMember
-    ? '보낸 신청은 상대의 [받은 신청]에 바로 전달돼요. 상대가 수락하면 카카오톡 오픈채팅 링크가 보여요.'
+    ? '보낸 신청은 상대의 [받은 신청]에 바로 전달돼요. 상대가 수락하면 카카오톡 오픈채팅 링크가 보여요. (상대가 링크를 아직 등록하지 않았으면 등록 후에 열려요.)'
     : '체험용 예시 프로필이라 실제로 상대에게 전달되지는 않아요. 실제 회원에게는 상대가 수락하면 카카오톡 오픈채팅으로 이어집니다.';
   openModal({
     title: p.nick + '님에게 함께해요',
@@ -1259,7 +1269,7 @@ function profileOf(userId){ return remoteProfileMap[userId] || null; }
 function nickOf(userId){ var p = profileOf(userId); return p ? p.nickname : '회원'; }
 function chatLinkHTML(userId){
   var link = remoteContacts[userId];
-  if (!link) return '';
+  if (!link) return noKakaoHTML();
   return '<a class="btn btn-green btn-sm btn-send-chat" href="' + esc(link) + '" target="_blank" rel="noopener">' + ic('chat','ic ic-sm') + '카카오톡 오픈채팅 열기</a>';
 }
 
@@ -1371,9 +1381,11 @@ function respondRequest(id, status){
     if (r.error) throw r.error;
     return loadRemote();
   }).then(function(){
-    addNotice(status === 'accepted' ? '함께해요! 신청을 수락했어요. 카카오톡 오픈채팅으로 인사 나눠요.' : '함께해요! 신청을 거절했어요.');
+    var req = remoteRequests.filter(function(x){ return x.id === id; })[0];
+    var partnerHasLink = !!(req && remoteContacts[req.from_user]);
+    addNotice(status === 'accepted' ? (partnerHasLink ? '함께해요! 신청을 수락했어요. 카카오톡 오픈채팅으로 인사 나눠요.' : '함께해요! 신청을 수락했어요. 상대가 오픈채팅 링크를 등록하면 여기서 열려요.') : '함께해요! 신청을 거절했어요.');
     saveState(); renderAll();
-    toast(status === 'accepted' ? '수락했어요. 카카오톡 오픈채팅 링크가 열려요.' : '신청을 거절했어요.');
+    toast(status === 'accepted' ? (partnerHasLink ? '수락했어요. 카카오톡 오픈채팅 링크가 열려요.' : '수락했어요. 상대가 오픈채팅 링크를 등록하면 열려요.') : '신청을 거절했어요.');
   }).catch(function(err){
     console.error('respond error', err);
     toast('처리하지 못했어요: ' + dbErrMsg(err));
